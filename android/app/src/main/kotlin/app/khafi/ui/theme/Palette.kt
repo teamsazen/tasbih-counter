@@ -92,11 +92,13 @@ fun strandPalette(material: Material, dark: Boolean): Palette {
     }
     return if (dark) {
         val glow = lerp(field, Color.White, 0.25f)
+        // Dark beads can't light a dark surface on their own.
+        val lift = lerp(bead, field, 0.3f)
         Palette(
             dark = true,
             ground = deep,
-            surface = lerp(deep, bead, 0.16f),
-            raised = lerp(deep, bead, 0.28f),
+            surface = lerp(deep, lift, 0.16f),
+            raised = lerp(deep, lift, 0.28f),
             ink = glow,
             mute = lerp(glow, deep, 0.32f),
             line = lerp(deep, field, 0.18f),
