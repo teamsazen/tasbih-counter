@@ -12,6 +12,8 @@ A tasbih you don't have to look at. Your thumb counts, and vibration tells you w
 | Set done | two medium pulses |
 | Round complete | three long pulses |
 
+The signals at 33, 66 and 100 can each be turned off in Settings. That bead then feels like any other.
+
 ## How it looks
 
 A cord of beads you pull with your thumb. Black and white by default: black beads by day, white ones in the dark. Settings has seven more kinds, and the whole app takes their colour.
