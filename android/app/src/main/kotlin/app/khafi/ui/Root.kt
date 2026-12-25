@@ -104,6 +104,8 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, dark: 
                             shown, history.onDay(today),
                             onOpen = { open(Screen.Count(it.id)) },
                             onEdit = { open(Screen.Edit(it.id)) },
+                            onPhrase = app.store::choose,
+                            onChoose = { app.store.choose(it.id) },
                             onNew = { open(Screen.Edit()) },
                             onHistory = { open(Screen.History) },
                             onSettings = { open(Screen.Settings) },

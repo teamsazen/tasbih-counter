@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 /** One small line set, all drawn with the same pen. */
 object Icons {
     val Back = icon("back", "M15 5 L8 12 L15 19")
+    val Down = icon("down", "M6 9.5 L12 15.5 L18 9.5")
     val Undo = icon("undo", "M8.5 5 L4.5 9 L8.5 13", "M4.5 9 H14 a5 5 0 0 1 0 10 H9")
     val Restart = icon("restart", "M19.5 12 a7.5 7.5 0 1 1 -2.4 -5.5", "M19.5 3.5 V7.5 H15.5")
     val Pocket = icon("pocket", "M5 5 H19 V13 a7 7 0 0 1 -14 0 Z", "M5 9 H19")

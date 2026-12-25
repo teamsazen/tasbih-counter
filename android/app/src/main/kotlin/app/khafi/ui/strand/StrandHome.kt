@@ -28,6 +28,12 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.khafi.core.Phase
+import app.khafi.ui.motion.pressable
 import app.khafi.data.Tasbih
 import app.khafi.feel.Touch
 import app.khafi.ui.motion.LocalHaptics
@@ -49,6 +55,8 @@ fun StrandHome(
     today: Int,
     onOpen: (Tasbih) -> Unit,
     onEdit: (Tasbih) -> Unit,
+    onPhrase: (Phase) -> Long,
+    onChoose: (Tasbih) -> Unit,
     onNew: () -> Unit,
     onHistory: () -> Unit,
     onSettings: () -> Unit,
@@ -57,6 +65,14 @@ fun StrandHome(
     val start = remember { tasbihs.indices.maxByOrNull { tasbihs[it].lastUsed }?.takeIf { tasbihs[it].lastUsed > 0 } ?: 0 }
     val pager = rememberPagerState(start) { tasbihs.size + 1 }
     val sway by rememberSway()
+    var choosing by remember { mutableStateOf(false) }
+    var goTo by remember { mutableStateOf<Long?>(null) }
+    LaunchedEffect(goTo, tasbihs) {
+        val page = tasbihs.indexOfFirst { it.id == goTo }
+        if (page < 0) return@LaunchedEffect
+        pager.animateScrollToPage(page)
+        goTo = null
+    }
     val swing = remember { SpringValue(0f, stiffness = 55f, damping = 0.16f) }
 
     LaunchedEffect(Unit) { swing.run() }
@@ -92,13 +108,14 @@ fun StrandHome(
                         },
                 )
                 if (tasbih != null) {
-                    Box(
+                    Column(
                         Modifier.align(BiasAlignment(0f, LOOP_MIDDLE * 2 - 1f - 0.03f)).fillMaxWidth(0.5f).graphicsLayer {
                             alpha = 1f - (offset().absoluteValue * 1.6f).coerceIn(0f, 1f)
-                        },
-                        contentAlignment = Alignment.Center,
+                        }.pressable(label = "Change dhikr") { choosing = true }.padding(vertical = 40.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Words(tasbih.phase.arabic, type.arabic.copy(textAlign = TextAlign.Center), Modifier.travels("arabic-${tasbih.id}"), maxLines = 3)
+                        Icon(Icons.Down, null, Modifier.size(24.dp), Khafi.colors.mute)
                     }
                 }
                 Column(
@@ -152,6 +169,21 @@ fun StrandHome(
             },
             modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(horizontal = 24.dp, vertical = 24.dp).fillMaxWidth(),
         ) { if (current == null) onNew() else onOpen(current) }
+    }
+    val current = tasbihs.getOrNull(pager.currentPage)
+    if (choosing && current != null) {
+        DhikrSheet(
+            tasbihs,
+            current,
+            onPhrase = { goTo = onPhrase(it) },
+            onTasbih = {
+                onChoose(it)
+                goTo = it.id
+            },
+            onEdit = { onEdit(current) },
+            onNew = onNew,
+            onClose = { choosing = false },
+        )
     }
 }
 

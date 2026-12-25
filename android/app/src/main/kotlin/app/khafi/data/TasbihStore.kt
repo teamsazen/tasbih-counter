@@ -1,6 +1,8 @@
 package app.khafi.data
 
 import app.khafi.core.Counter
+import app.khafi.core.Dhikr
+import app.khafi.core.Phase
 import app.khafi.core.Signal
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -74,6 +76,17 @@ class TasbihStore(private val dao: KhafiDao, scope: CoroutineScope) {
     fun edit(tasbih: Tasbih) = change(tasbih.id) { old ->
         val sameTargets = old.dhikr.phases.map { it.target } == tasbih.dhikr.phases.map { it.target }
         tasbih.copy(total = if (sameTargets) old.total else 0, lastUsed = old.lastUsed)
+    }
+
+    /** Puts a dhikr in use, bringing it back if it was removed. */
+    fun choose(id: Long) = change(id) { it.copy(archived = false, lastUsed = System.currentTimeMillis()) }
+
+    /** Goes to the counter for this phrase, making one the first time. Every phrase keeps its own count. */
+    fun choose(phrase: Phase): Long {
+        val known = _all.value.filter { it.counts(phrase) }.minByOrNull { it.archived }
+        val id = known?.id ?: nextId().also { add(Tasbih(Dhikr(it, phrase.latin, listOf(phrase.copy(target = Dhikr.DEFAULT_LAP))))) }
+        choose(id)
+        return id
     }
 
     fun setArchived(id: Long, archived: Boolean) = change(id) { it.copy(archived = archived) }

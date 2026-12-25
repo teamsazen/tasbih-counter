@@ -13,7 +13,7 @@ object Phrases {
     val bihamdihi = Phase("سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ", "SubhanAllahi wa bihamdihi", "Glory and praise be to Allah")
     val hawqala = Phase("لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّٰهِ", "La hawla wa la quwwata illa billah", "There is no power or strength except through Allah")
 
-    /** Offered as one-tap starting points in the editor. */
+    /** Offered on home and in the editor. */
     val all = listOf(subhanAllah, alhamdulillah, allahuAkbar, tahlil, istighfar, salawat, bihamdihi, hawqala)
 }
 

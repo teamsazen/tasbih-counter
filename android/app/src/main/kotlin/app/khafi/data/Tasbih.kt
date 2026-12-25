@@ -24,6 +24,9 @@ data class Tasbih(
     /** Started, and not resting on a finished round. */
     val inProgress get() = total > 0 && !position.complete
 
+    /** Counts only this phrase, towards a target. */
+    fun counts(phrase: Phase) = dhikr.phases.singleOrNull()?.let { it.arabic == phrase.arabic && it.target != null } ?: false
+
     val targetLabel: String
         get() = dhikr.phases.map { it.target }.let { if (it.first() == null) "Free" else it.joinToString(" · ") }
 }
