@@ -19,24 +19,16 @@
 </div>
 
 <p align="center">
-  <img src=".github/readme/screens/home-light.png" alt="Home in light mode: a loop of black beads around Alhamdulillah" width="24%">
-  <img src=".github/readme/screens/counter-light.png" alt="The counter at 24 of 33, beside a cord of black beads" width="24%">
-  <img src=".github/readme/screens/history-light.png" alt="History: today, the last weeks and all time" width="24%">
-  <img src=".github/readme/screens/home-lapis.png" alt="Home with lapis beads, the whole app in blue" width="24%">
-</p>
-<p align="center">
-  <img src=".github/readme/screens/home-dark.png" alt="Home in dark mode with white beads" width="24%">
-  <img src=".github/readme/screens/counter-dark.png" alt="The counter in dark mode" width="24%">
-  <img src=".github/readme/screens/dhikr-list-dark.png" alt="The list of dhikr to choose from" width="24%">
-  <img src=".github/readme/screens/settings-dark.png" alt="Settings: beads, theme and vibration" width="24%">
+  <img src=".github/readme/screens/home-light.png" alt="Home: a loop of black beads around Alhamdulillah" width="19%">
+  <img src=".github/readme/screens/counter-light.png" alt="The counter at 24 of 33, beside a cord of black beads" width="19%">
+  <img src=".github/readme/screens/history-light.png" alt="History: today, the last weeks and all time" width="19%">
+  <img src=".github/readme/screens/settings-light.png" alt="Settings: beads, theme and vibration" width="19%">
+  <img src=".github/readme/screens/home-lapis.png" alt="Home with lapis beads, the whole app in blue" width="19%">
 </p>
 
 ## What you feel
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feel-dark.svg">
-  <img src=".github/readme/feel-light.svg" alt="Each count: one short click. 33 and 66: two medium pulses. 100, or the end of your round: three long pulses." width="100%">
-</picture>
+<img src=".github/readme/feel-light.svg" alt="Each count: one short click. 33 and 66: two medium pulses. 100, or the end of your round: three long pulses." width="100%">
 
 These are the app's real patterns. The three long pulses also mark the end of a
 round of any other size.
