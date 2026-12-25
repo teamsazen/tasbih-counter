@@ -451,6 +451,12 @@ $('[data-do=pocket]').addEventListener('click', () => {
   $('.hint', pocket).animate({ opacity: [1, 0] }, { delay: 5000, duration: 900, fill: 'both' });
 });
 pocket.addEventListener('close', () => { if (document.fullscreenElement) void document.exitFullscreen(); });
+document.addEventListener('fullscreenchange', () => {
+  // The browser keeps the first Esc for itself and only ends full screen, so pocket mode ends with it.
+  if (!document.fullscreenElement) { if (pocket.open) pocket.close(); }
+  // Left before full screen had even begun.
+  else if (!pocket.open) void document.exitFullscreen();
+});
 {
   const held = new Set<number>();
   let most = 0;
@@ -476,6 +482,8 @@ pocket.addEventListener('close', () => { if (document.fullscreenElement) void do
   });
   pocket.addEventListener('pointerup', event => done(event, true));
   pocket.addEventListener('pointercancel', event => done(event, false));
+  // Esc can come while a finger or the mouse is still down.
+  pocket.addEventListener('close', () => { held.clear(); most = 0; clearTimeout(timer); pocket.classList.remove('holding'); });
   pocket.addEventListener('contextmenu', event => event.preventDefault());
 }
 
