@@ -33,11 +33,13 @@
 
 ## What you feel
 
-| Moment | Signal |
-| --- | --- |
-| Each count | one short click |
-| 33 and 66 | two medium pulses |
-| 100, or the end of your round | three long pulses |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feel-dark.svg">
+  <img src=".github/readme/feel-light.svg" alt="Each count: one short click. 33 and 66: two medium pulses. 100, or the end of your round: three long pulses." width="100%">
+</picture>
+
+These are the app's real patterns. The three long pulses also mark the end of a
+round of any other size.
 
 You can turn off the signal at 33, 66 or 100 in Settings. That bead then feels
 like any other. Vibration can be soft, medium or strong.
@@ -75,13 +77,16 @@ cd tasbih-counter/android
 ./gradlew installDebug     # run it on your phone
 ```
 
-| Folder | What is in it |
-| --- | --- |
-| `android/core` | The counting rules, in plain Kotlin |
-| `android/app/…/feel` | Vibration and sound |
-| `android/app/…/ui/strand` | The beads and the cord |
-| `android/app/…/data` | Saved counts, settings and the ready phrases |
-| `android/app/…/widget`, `remind` | The home screen widget and the daily reminder |
+```text
+android/
+├── core/          Counting rules, in plain Kotlin
+└── app/           The Android app, in app/khafi
+    ├── data/      Saved counts, settings and the ready phrases
+    ├── feel/      Vibration and sound
+    ├── ui/        Screens and theme, with the beads in ui/strand
+    ├── widget/    Home screen widget
+    └── remind/    Daily reminder
+```
 
 Every push to `main` that changes `android/` is tested, built, signed and
 published as a release by GitHub Actions. The last number of the version goes up
