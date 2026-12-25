@@ -8,6 +8,7 @@
     "test": "node --test test/*.test.ts",
     "preview": "wrangler dev",
     "beads": "node scripts/beads.ts",
+    "pictures": "node scripts/pictures.ts",
     "deploy": "npm test && astro build && wrangler deploy"
   },
   "dependencies": {

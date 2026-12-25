@@ -1,9 +1,9 @@
 ---
 import '../styles/site.css';
-interface Props { title: string; description: string; path: string; data?: object[]; index?: boolean }
-const { title, description, path, data = [], index = true } = Astro.props;
+interface Props { title: string; description: string; path: string; data?: object[]; index?: boolean; picture?: string; alt?: string }
+const { title, description, path, data = [], index = true, picture = 'home', alt = 'Tasbih Counter, over a cord of black prayer beads' } = Astro.props;
 const url = new URL(path, Astro.site).href;
-const image = new URL('/og.png', Astro.site).href;
+const image = new URL(`/share/${picture}.jpg`, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en" data-beads="onyx">
@@ -20,11 +20,13 @@ const image = new URL('/og.png', Astro.site).href;
     <meta property="og:description" content={description}>
     <meta property="og:url" content={url}>
     <meta property="og:image" content={image}>
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tasbih Counter: a big 24 of 33 over a cord of black prayer beads">
+    <meta property="og:image:alt" content={alt}>
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="apple-mobile-web-app-title" content="Tasbih">

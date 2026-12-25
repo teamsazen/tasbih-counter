@@ -15,7 +15,7 @@ const data = [
   { '@type': 'BreadcrumbList', itemListElement: [['Tasbih Counter', '/'], [dhikr.name, `/${dhikr.id}`]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(path) })) },
 ];
 ---
-<Base title={article.title} description={article.description} path={`/${dhikr.id}`} {data}>
+<Base title={article.title} description={article.description} path={`/${dhikr.id}`} picture={dhikr.id} alt={`${dhikr.name}, over a cord of black prayer beads`} {data}>
   <Fragment slot="head"><link rel="preload" href="/fonts/reem-kufi.woff2" as="font" type="font/woff2" crossorigin></Fragment>
   <main>
     <Counter {dhikr} page>
