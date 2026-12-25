@@ -1,0 +1,22 @@
+---
+// A signal drawn the way it feels. All three share one time scale, so long really looks long.
+import type { Signal } from '../core/counter.ts';
+import { length, shapes } from '../core/feel.ts';
+interface Props { signal: Signal; label: string; detail?: string }
+const { signal, label, detail } = Astro.props;
+const total = length(signal);
+const STEP = 5;
+const bars = Array.from({ length: 72 }, (_, i) => {
+  const ms = i * (1250 / 72);
+  let end = 0;
+  const strength = shapes[signal].find(([part]) => ms < (end += part))?.[1] ?? 0;
+  return { x: i * STEP, height: strength ? 10 + (30 * strength) / 255 : 3, lit: strength > 0 };
+});
+---
+<button type="button" class="feel" data-feel={signal} data-ms={total}>
+  <span><b>{label}</b>{detail && <small>{detail}</small>}</span>
+  <svg viewBox="0 0 360 40" aria-hidden="true">
+    <g class="base">{bars.map(b => <rect x={b.x} y={(40 - b.height) / 2} width="3" height={b.height} rx="1.5" />)}</g>
+    <g class="lit">{bars.filter(b => b.lit).map(b => <rect x={b.x} y={(40 - b.height) / 2} width="3" height={b.height} rx="1.5" />)}</g>
+  </svg>
+</button>

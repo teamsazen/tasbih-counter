@@ -1,0 +1,37 @@
+---
+import '../styles/site.css';
+interface Props { title: string; description: string; path: string; data?: object[]; index?: boolean }
+const { title, description, path, data = [], index = true } = Astro.props;
+const url = new URL(path, Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+---
+<!doctype html>
+<html lang="en" data-beads="onyx">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    {index ? <link rel="canonical" href={url}> : <meta name="robots" content="noindex">}
+    <meta name="theme-color" content="#d3d4d8">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tasbih Counter">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={url}>
+    <meta property="og:image" content={image}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tasbih Counter: a big 24 of 33 over a cord of black prayer beads">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Tasbih">
+    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <slot name="head" />
+    <script is:inline>try{const s=JSON.parse(localStorage.tasbih||'{}'),d=document.documentElement.dataset;if(s.beads)d.beads=s.beads;if(s.theme=='light'||s.theme=='dark')d.theme=s.theme}catch{}</script>
+    {data.map(item => <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...item }).replaceAll('<', '\\u003c')} />)}
+  </head>
+  <body><slot /></body>
+</html>

@@ -1,0 +1,14 @@
+---
+import { materials } from '../data/site.ts';
+import { beadUrl } from '../data/beads.ts';
+interface Props { names?: boolean }
+---
+<div class:list={['bead-picker', Astro.props.names && 'named']}>
+  {Astro.props.names && <svg class="cord" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1.6 Q50 158.4 100 1.6" vector-effect="non-scaling-stroke" /></svg>}
+  {materials.map(([id, label], i) => (
+    <button type="button" data-bead={id} aria-pressed={id === 'onyx' ? 'true' : 'false'} aria-label={label}>
+      <span class={`bead bead-${id}`} style={`--sheet:url("${beadUrl(id)}");--which:${(i * 2) % 5}` + (id === 'onyx' ? `;--sheet-dark:url("${beadUrl('onyx-white')}")` : '')}></span>
+      {Astro.props.names && <small>{label}</small>}
+    </button>
+  ))}
+</div>

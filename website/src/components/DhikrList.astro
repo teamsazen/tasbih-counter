@@ -1,0 +1,12 @@
+---
+import { dhikrs, targets } from '../data/dhikr.ts';
+interface Props { except?: string }
+---
+<ul class="dhikr-list">
+  {dhikrs.filter(({ id }) => id !== Astro.props.except).map(dhikr => (
+    <li><a href={`/${dhikr.id}`}>
+      <span><b>{dhikr.name}</b><small>{dhikr.phases.length > 1 ? 'Three phrases, one after the other' : dhikr.phases[0].meaning}</small></span>
+      {dhikr.phases.length > 1 ? <span class="sizes">{targets(dhikr)}</span> : <span class="kufi" lang="ar" dir="rtl">{dhikr.phases[0].arabic}</span>}
+    </a></li>
+  ))}
+</ul>

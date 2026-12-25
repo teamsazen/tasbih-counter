@@ -1,0 +1,12 @@
+---
+import Base from './Base.astro';
+import Footer from '../components/Footer.astro';
+import icon from '../assets/icon.webp?url';
+interface Props { title: string; heading: string; description: string; path: string; index?: boolean }
+const { heading, ...page } = Astro.props;
+---
+<Base {...page}>
+  <header class="bar plain"><a class="brand" href="/"><img src={icon} alt="" width="36" height="36"><span>Tasbih Counter</span></a><a class="button" href="/">Start counting</a></header>
+  <main class="wrap text"><h1>{heading}</h1><slot /></main>
+  <Footer />
+</Base>

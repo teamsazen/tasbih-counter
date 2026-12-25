@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import rafeeq from '../assets/apps/rafeeq.png';
+import names from '../assets/apps/asmaulhusna.png';
+import quran from '../assets/apps/urdu-audio-quran.png';
+import fajr from '../assets/apps/fajrbuddy.png';
+import { changelog, repo } from '../data/site.ts';
+const apps = [
+  [rafeeq, 'Rafeeq', 'Quran, prayer times and Qibla', 'https://rafeeq.teamsazen.com'],
+  [names, 'Asma’ul Husna', 'The 99 Names of Allah', 'https://asmaulhusna.teamsazen.com'],
+  [quran, 'Urdu Audio Quran', 'Hear the Urdu translation', 'https://urduquran.teamsazen.com'],
+  [fajr, 'FajrBuddy', 'An alarm for Fajr', 'https://github.com/teamsazen/fajrbuddy'],
+] as const;
+---
+<footer class="foot">
+  <div class="wrap">
+    <h2>More from us, free and open source</h2>
+    <ul class="apps">
+      {apps.map(([icon, name, what, url]) => (
+        <li><a href={url}><Image src={icon} alt="" width={56} height={56} densities={[2]} /><span><b>{name}</b><small>{what}</small></span></a></li>
+      ))}
+    </ul>
+    <nav aria-label="Footer">
+      <a href="/">Tasbih counter</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href={changelog}>What’s new</a>
+      <a href={repo}>Source code</a>
+      <a href="https://teamsazen.com">Made by Sazen</a>
+    </nav>
+  </div>
+</footer>

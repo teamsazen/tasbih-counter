@@ -1,0 +1,48 @@
+---
+// The first screen: the app itself, on the web. src/app/main.ts brings it to life.
+import type { Dhikr } from '../core/counter.ts';
+import icon from '../assets/icon.webp?url';
+import Icon from './Icon.astro';
+import Sheets from './Sheets.astro';
+interface Props { dhikr: Dhikr; page?: boolean }
+const { dhikr, page = false } = Astro.props;
+const [phase] = dhikr.phases;
+---
+<section class="hero" data-dhikr={page ? dhikr.id : undefined} aria-label={`${dhikr.name} counter`}>
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <button type="button" class="surface" aria-label={`Count one. ${phase.latin}`}></button>
+    <header class="bar">
+      <a class="brand" href="/"><img src={icon} alt="" width="36" height="36"><span>Tasbih Counter</span></a>
+      <p class="today"><b>0</b> <span>today</span></p>
+      <button type="button" class="round" data-open="history" aria-label="History"><Icon name="history" /></button>
+      <button type="button" class="round" data-open="settings" aria-label="Settings"><Icon name="settings" /></button>
+    </header>
+    <div class="screen">
+      <button type="button" class="words" data-open="dhikr" aria-label="Change dhikr">
+        <span class="phrase">
+          <span class="arabic" lang="ar" dir="rtl">{phase.arabic}</span>
+          <span class="latin">{phase.latin}</span>
+          <span class="meaning">{phase.meaning}</span>
+        </span>
+        <Icon name="down" />
+      </button>
+      <p class="number" aria-hidden="true"><span class="wheels"><span><i>0</i></span></span></p>
+      <p class="target">of {phase.target}</p>
+    </div>
+    <div class="under">
+      <div class="bars" aria-hidden="true">{dhikr.phases.map(() => <i></i>)}</div>
+      <div class="controls">
+        <button type="button" class="round big" data-do="undo" aria-label="Undo" disabled><Icon name="undo" /></button>
+        <button type="button" class="round big" data-do="pocket" aria-label="Pocket mode, a black screen that counts"><Icon name="pocket" /></button>
+        <button type="button" class="round big" data-do="reset" aria-label="Reset"><Icon name="restart" /><span class="restore-label"></span></button>
+      </div>
+    </div>
+    <p class="hear" role="status"></p>
+    <noscript><p class="noscript">Counting needs JavaScript. Please turn it on in your browser.</p></noscript>
+    <slot name="aside" />
+  </div>
+  <slot />
+</section>
+<Sheets />
+<script>import '../app/main.ts';</script>

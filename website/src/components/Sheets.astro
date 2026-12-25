@@ -1,0 +1,99 @@
+---
+import { changelog } from '../data/site.ts';
+import BeadPicker from './BeadPicker.astro';
+import Feel from './Feel.astro';
+import Icon from './Icon.astro';
+const stops = [33, 66, 100];
+---
+<dialog class="sheet" data-sheet="dhikr" aria-labelledby="dhikr-title">
+  <header><h2 id="dhikr-title">Dhikr</h2><button type="button" class="round" data-close aria-label="Close"><Icon name="close" /></button></header>
+  <div class="scroll choices"></div>
+  <footer>
+    <button type="button" class="button quiet" data-open="edit" data-which="this" hidden>Edit</button>
+    <button type="button" class="button" data-open="edit" data-which="new">New</button>
+  </footer>
+</dialog>
+
+<dialog class="sheet" data-sheet="edit" aria-labelledby="edit-title">
+  <form class="edit" method="dialog">
+    <header><h2 id="edit-title">New dhikr</h2><button type="button" class="round" data-close aria-label="Close"><Icon name="close" /></button></header>
+    <div class="scroll">
+      <label>Name<input name="name" required maxlength="80" autocomplete="off" placeholder="Durood Ibrahim"></label>
+      <label>Arabic, if you like<input name="arabic" class="kufi" lang="ar" dir="rtl" maxlength="200" autocomplete="off"></label>
+      <fieldset>
+        <legend>Target</legend>
+        <div class="segments">
+          {['33', '99', '100'].map((n, i) => <label><input type="radio" name="target" value={n} checked={i === 0}><span>{n}</span></label>)}
+          <label><input type="radio" name="target" value="free"><span>None</span></label>
+          <label><input type="radio" name="target" value="other"><span>Other</span></label>
+        </div>
+        <label class="other">Other number<input name="other" type="number" inputmode="numeric" min="1" max="100000"></label>
+      </fieldset>
+      <button type="button" class="button quiet" data-do="remove" hidden>Remove</button>
+    </div>
+    <footer><button class="button">Save</button></footer>
+  </form>
+</dialog>
+
+<dialog class="sheet" data-sheet="history" aria-labelledby="history-title">
+  <header><h2 id="history-title">History</h2><button type="button" class="round" data-close aria-label="Close"><Icon name="close" /></button></header>
+  <div class="scroll">
+    <p class="day"><b class="day-count">0</b><span class="day-name">Today</span></p>
+    <div class="card calendar">
+      <div class="weekdays" aria-hidden="true"></div>
+      {Array.from({ length: 5 }, () => (
+        <div class="week">
+          <svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18.2 Q50 37.8 100 18.2" vector-effect="non-scaling-stroke" /></svg>
+          {Array.from({ length: 7 }, (_, d) => <button type="button" style={`--d:${Math.abs(3 - d)}`}></button>)}
+        </div>
+      ))}
+    </div>
+    <div class="card day-rows"></div>
+    <div class="stats">
+      <p class="card"><b data-stat="week">0</b><span>last 7 days</span></p>
+      <p class="card"><b data-stat="all">0</b><span>all time</span></p>
+      <p class="card"><b data-stat="run">0</b><span>days in a row</span></p>
+      <p class="card"><b data-stat="best">0</b><span>longest run</span></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" data-sheet="settings" aria-labelledby="settings-title">
+  <header><h2 id="settings-title">Settings</h2><button type="button" class="round" data-close aria-label="Close"><Icon name="close" /></button></header>
+  <div class="scroll">
+    <div class="card">
+      <h3>Beads</h3>
+      <BeadPicker />
+      <h3>Theme</h3>
+      <div class="segments" role="radiogroup" aria-label="Theme">
+        {[['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(([value, label]) => <label><input type="radio" name="theme" value={value} checked={value === 'auto'}><span>{label}</span></label>)}
+      </div>
+    </div>
+    <div class="card">
+      <p class="no-vibration">This browser cannot vibrate. Sound tells you the same thing: a click for each count, and a chime at the end of a set.</p>
+      <div class="vibration">
+        <label class="switch"><span>Vibration</span><input type="checkbox" role="switch" data-switch="vibration" checked></label>
+        <div class="stops">
+          <Feel signal="tick" label="Each count" />
+          <Feel signal="set" label="Set done" />
+          <Feel signal="complete" label="Round complete" />
+          {stops.map((n, i) => <label class="switch"><span>Vibrate at {n}{i === 2 && <small>Or wherever your round ends</small>}</span><input type="checkbox" role="switch" data-switch={`stop-${i}`} checked></label>)}
+        </div>
+      </div>
+      <label class="switch"><span>Sound<small>Beads that click, and a soft chime for sets</small></span><input type="checkbox" role="switch" data-switch="sound"></label>
+      <label class="switch"><span>Keep the screen on<small>While you count</small></span><input type="checkbox" role="switch" data-switch="awake" checked></label>
+    </div>
+    <div class="card">
+      <p>Your counts stay in this browser. They are not sent to us.</p>
+      <button type="button" class="button quiet" data-do="clear">Clear history</button>
+      <button type="button" class="button" data-do="install" hidden>Install this page</button>
+      <p><a href={changelog}>What’s new in the apps</a></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="pocket" aria-label="Pocket mode. Tap to count, hold to leave.">
+  <p class="number" aria-hidden="true"></p>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" /></svg>
+  <p class="hint">Tap anywhere to count<br>Two fingers undo<br>Hold to leave</p>
+</dialog>
