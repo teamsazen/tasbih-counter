@@ -29,7 +29,19 @@ data class Tasbih(
 
     val targetLabel: String
         get() = dhikr.phases.map { it.target }.let { if (it.first() == null) "Free" else it.joinToString(" · ") }
+
+    val status: String
+        get() = when {
+            dhikr.round == null -> if (total == 0) "No target" else "$total so far"
+            inProgress -> "${position.inRound} of ${dhikr.round}"
+            position.rounds > 0 -> "${position.rounds} ${if (position.rounds == 1) "round" else "rounds"} done"
+            else -> targetLabel
+        }
 }
+
+/** The one used last, or the first before any was used. */
+val List<Tasbih>.current: Tasbih?
+    get() = filter { !it.archived }.let { shown -> shown.maxByOrNull { it.lastUsed } }
 
 fun Tasbih.toRow(position: Int) = DhikrRow(
     id = id,

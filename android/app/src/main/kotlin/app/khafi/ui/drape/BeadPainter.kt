@@ -1,4 +1,4 @@
-package app.khafi.ui.strand
+package app.khafi.ui.drape
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable

@@ -1,10 +1,6 @@
-@file:OptIn(ExperimentalSharedTransitionApi::class)
-
 package app.khafi.ui
 
 import androidx.activity.compose.LocalActivity
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -28,6 +24,7 @@ import app.khafi.KhafiApp
 import app.khafi.data.Material
 import app.khafi.data.Settings
 import app.khafi.data.Tasbih
+import app.khafi.data.current
 import app.khafi.data.onDay
 import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.motion.Springs
@@ -36,9 +33,8 @@ import app.khafi.ui.screens.HistoryScreen
 import app.khafi.ui.screens.PocketScreen
 import app.khafi.ui.screens.SettingsScreen
 import app.khafi.ui.screens.WelcomeScreen
-import app.khafi.ui.strand.BeadPainter
-import app.khafi.ui.strand.StrandCounter
-import app.khafi.ui.strand.StrandHome
+import app.khafi.ui.drape.BeadPainter
+import app.khafi.ui.drape.DrapeScreen
 import app.khafi.ui.theme.Khafi
 import app.khafi.ui.theme.KhafiTheme
 import app.khafi.ui.theme.isDark
@@ -83,64 +79,64 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, dark: 
         if (stack.size > 1) stack.removeAt(stack.lastIndex)
     }
 
-    SharedTransitionLayout(Modifier.background(Khafi.colors.ground)) {
-        CompositionLocalProvider(LocalShared provides this) {
-            NavDisplay(
-                backStack = stack,
-                onBack = ::back,
-                transitionSpec = {
-                    (fadeIn(tween(260, 60)) + scaleIn(Springs.smooth(), 0.94f)) togetherWith (fadeOut(tween(200)) + scaleOut(Springs.smooth(), 1.05f))
-                },
-                popTransitionSpec = {
-                    (fadeIn(tween(260, 40)) + scaleIn(Springs.smooth(), 1.05f)) togetherWith (fadeOut(tween(200)) + scaleOut(Springs.smooth(), 0.94f))
-                },
-                predictivePopTransitionSpec = {
-                    (fadeIn(tween(260)) + scaleIn(Springs.smooth(), 1.05f)) togetherWith (fadeOut(tween(260)) + scaleOut(Springs.smooth(), 0.88f))
-                },
-                entryProvider = entryProvider {
-                    entry<Screen.Home> {
-                        val today = LocalDate.now().toEpochDay()
-                        StrandHome(
-                            shown, history.onDay(today),
-                            onOpen = { open(Screen.Count(it.id)) },
-                            onEdit = { open(Screen.Edit(it.id)) },
-                            onPhrase = app.store::choose,
-                            onChoose = { app.store.choose(it.id) },
-                            onNew = { open(Screen.Edit()) },
-                            onHistory = { open(Screen.History) },
-                            onSettings = { open(Screen.Settings) },
-                        )
-                    }
-                    entry<Screen.Count> { key ->
-                        val tasbih = all.firstOrNull { it.id == key.id } ?: return@entry
-                        val state = rememberCountState(key.id, settings)
-                        StrandCounter(tasbih, state, onBack = ::back, onPocket = { open(Screen.Pocket(key.id)) })
-                    }
-                    entry<Screen.Pocket> { key ->
-                        val tasbih = all.firstOrNull { it.id == key.id } ?: return@entry
-                        PocketScreen(tasbih, rememberCountState(key.id, settings.copy(volumeKeys = true)), settings, onExit = ::back)
-                    }
-                    entry<Screen.Edit> { key ->
-                        EditScreen(
-                            editing = remember { key.id?.let(app.store::find) },
-                            nextId = app.store::nextId,
-                            onSave = {
-                                if (key.id == null) app.store.add(it) else app.store.edit(it)
-                                back()
-                            },
-                            onRemove = {
-                                app.store.setArchived(it.id, true)
-                                back()
-                            },
-                            onBack = ::back,
-                        )
-                    }
-                    entry<Screen.History> { HistoryScreen(history, all, ::back) }
-                    entry<Screen.Settings> { SettingsScreen(settings, app.settings::update, ::back) }
-                },
-            )
-        }
-    }
+    NavDisplay(
+        backStack = stack,
+        modifier = Modifier.background(Khafi.colors.ground),
+        onBack = ::back,
+        transitionSpec = {
+            (fadeIn(tween(260, 60)) + scaleIn(Springs.smooth(), 0.94f)) togetherWith (fadeOut(tween(200)) + scaleOut(Springs.smooth(), 1.05f))
+        },
+        popTransitionSpec = {
+            (fadeIn(tween(260, 40)) + scaleIn(Springs.smooth(), 1.05f)) togetherWith (fadeOut(tween(200)) + scaleOut(Springs.smooth(), 0.94f))
+        },
+        predictivePopTransitionSpec = {
+            (fadeIn(tween(260)) + scaleIn(Springs.smooth(), 1.05f)) togetherWith (fadeOut(tween(260)) + scaleOut(Springs.smooth(), 0.88f))
+        },
+        entryProvider = entryProvider {
+            entry<Screen.Home> {
+                val tasbih = all.current ?: return@entry
+                val today = LocalDate.now().toEpochDay()
+                DrapeScreen(
+                    tasbih, shown, history.onDay(today),
+                    state = rememberCountState(tasbih.id, settings),
+                    onPhrase = { app.store.choose(it) },
+                    onChoose = { app.store.choose(it.id) },
+                    onEdit = { open(Screen.Edit(tasbih.id)) },
+                    onNew = { open(Screen.Edit()) },
+                    onPocket = { open(Screen.Pocket(tasbih.id)) },
+                    onHistory = { open(Screen.History) },
+                    onSettings = { open(Screen.Settings) },
+                )
+            }
+            entry<Screen.Pocket> { key ->
+                val tasbih = all.firstOrNull { it.id == key.id } ?: return@entry
+                PocketScreen(tasbih, rememberCountState(key.id, settings.copy(volumeKeys = true)), settings, onExit = ::back)
+            }
+            entry<Screen.Edit> { key ->
+                EditScreen(
+                    editing = remember { key.id?.let(app.store::find) },
+                    nextId = app.store::nextId,
+                    onSave = {
+                        if (key.id == null) {
+                            app.store.add(it)
+                            app.store.choose(it.id)
+                        } else {
+                            app.store.edit(it)
+                        }
+                        back()
+                    },
+                    onRemove = {
+                        // There is always one left to count with.
+                        if (shown.size > 1) app.store.setArchived(it.id, true)
+                        back()
+                    },
+                    onBack = ::back,
+                )
+            }
+            entry<Screen.History> { HistoryScreen(history, all, ::back) }
+            entry<Screen.Settings> { SettingsScreen(settings, app.settings::update, ::back) }
+        },
+    )
 }
 
 /** Status bar icons follow the ground they sit on. */

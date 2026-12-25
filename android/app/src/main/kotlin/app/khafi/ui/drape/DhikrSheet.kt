@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package app.khafi.ui.strand
+package app.khafi.ui.drape
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

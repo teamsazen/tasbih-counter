@@ -45,8 +45,8 @@ import app.khafi.MainActivity
 import app.khafi.R
 import app.khafi.data.Material
 import app.khafi.data.Tasbih
+import app.khafi.data.current
 import app.khafi.khafi
-import app.khafi.ui.strand.status
 import app.khafi.ui.theme.beadPalette
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -63,7 +63,7 @@ class CountWidget : GlanceAppWidget() {
         provideContent {
             val all by store.all.collectAsState()
             val beads = settings.collectAsState().value?.beads
-            val tasbih = all.filter { !it.archived }.let { list -> list.maxByOrNull { it.lastUsed } ?: list.firstOrNull() }
+            val tasbih = all.current
             if (tasbih != null && beads != null) Content(context, tasbih, beads)
         }
     }
@@ -88,7 +88,7 @@ class CountWidget : GlanceAppWidget() {
             ) {
                 Text("${tasbih.position.count}", style = TextStyle(ink, 34.sp, FontWeight.Bold), maxLines = 1)
                 Text(tasbih.phase.latin, style = TextStyle(ink, 14.sp, FontWeight.Medium), maxLines = 1)
-                if (LocalSize.current.height >= 104.dp) Text(tasbih.status(), style = TextStyle(mute, 12.sp), maxLines = 1)
+                if (LocalSize.current.height >= 104.dp) Text(tasbih.status, style = TextStyle(mute, 12.sp), maxLines = 1)
             }
             Spacer(GlanceModifier.size(8.dp))
             Box(

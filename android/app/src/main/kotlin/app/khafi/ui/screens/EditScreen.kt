@@ -138,7 +138,7 @@ fun EditScreen(
             }
             if (editing != null) {
                 MainButton(
-                    "Remove from home",
+                    "Remove",
                     Modifier.padding(horizontal = 24.dp).fillMaxWidth(),
                     fill = colors.surface,
                     ink = colors.ink,

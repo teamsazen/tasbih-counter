@@ -22,7 +22,7 @@ object VolumeKeys {
     var listener: ((up: Boolean) -> Unit)? = null
 }
 
-/** One counting session on screen. Both designs and pocket mode share it. */
+/** One counting session on screen. The beads and pocket mode share it. */
 @Stable
 class CountState(private val app: KhafiApp, val id: Long) {
     /** Goes up on every count, so visuals can react even at the same number. */

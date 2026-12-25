@@ -55,8 +55,8 @@ import app.khafi.ui.parts.Moving
 import app.khafi.ui.parts.TopBar
 import app.khafi.ui.parts.Words
 import app.khafi.ui.parts.fadeTop
-import app.khafi.ui.strand.bead
-import app.khafi.ui.strand.rememberBeads
+import app.khafi.ui.drape.bead
+import app.khafi.ui.drape.rememberBeads
 import app.khafi.ui.theme.Khafi
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter

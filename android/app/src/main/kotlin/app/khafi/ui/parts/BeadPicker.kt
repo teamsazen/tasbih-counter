@@ -18,8 +18,8 @@ import app.khafi.data.Material
 import app.khafi.feel.Touch
 import app.khafi.ui.motion.Springs
 import app.khafi.ui.motion.pressable
-import app.khafi.ui.strand.bead
-import app.khafi.ui.strand.rememberBeads
+import app.khafi.ui.drape.bead
+import app.khafi.ui.drape.rememberBeads
 import app.khafi.ui.theme.Khafi
 
 /** Every kind of bead at once. The app changes colour as soon as one is picked. */
