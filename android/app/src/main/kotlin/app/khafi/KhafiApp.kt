@@ -2,6 +2,10 @@ package app.khafi
 
 import android.app.Application
 import android.content.Context
+import androidx.glance.appwidget.updateAll
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import app.khafi.data.KhafiDb
@@ -10,9 +14,14 @@ import app.khafi.data.TasbihStore
 import app.khafi.feel.Hand
 import app.khafi.feel.Haptics
 import app.khafi.feel.Sounds
+import app.khafi.remind.Reminders
+import app.khafi.widget.CountWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 class KhafiApp : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -34,6 +43,16 @@ class KhafiApp : Application() {
         super.onCreate()
         store
         hand
+        scope.launch {
+            settings.settings.filterNotNull()
+                .distinctUntilChangedBy { it.reminder to it.reminderMinute }
+                .collect { Reminders.schedule(this@KhafiApp, it) }
+        }
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStop(owner: LifecycleOwner) {
+                scope.launch { CountWidget().updateAll(this@KhafiApp) }
+            }
+        })
     }
 }
 
