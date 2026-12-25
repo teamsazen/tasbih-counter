@@ -1,10 +1,8 @@
-# Khafi
+# Tasbih Counter
 
 A tasbih you don't have to look at. Your thumb counts, and vibration tells you where you are.
 
-*Khafi* means hidden or quiet, as in dhikr khafi, remembrance said silently.
-
-**[Download for Android](https://github.com/teamsazen/khafi/releases/latest)**
+**[Download for Android](https://github.com/teamsazen/tasbih-counter/releases/latest)**
 
 ## What you feel
 
