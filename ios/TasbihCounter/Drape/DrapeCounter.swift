@@ -5,15 +5,17 @@ import SwiftUI
 struct DrapeCounter: View {
     let session: CountSession
     let onChoose: (Int) -> Void
+    let onPocket: () -> Void
 
     @Environment(TasbihStore.self) private var store
     @Environment(\.palette) private var palette
     @State private var motion: CordMotion
     @State private var isChoosing = false
 
-    init(session: CountSession, onChoose: @escaping (Int) -> Void) {
+    init(session: CountSession, onChoose: @escaping (Int) -> Void, onPocket: @escaping () -> Void) {
         self.session = session
         self.onChoose = onChoose
+        self.onPocket = onPocket
         _motion = State(initialValue: CordMotion(total: session.tasbih.total))
     }
 
@@ -24,7 +26,7 @@ struct DrapeCounter: View {
             ZStack {
                 Flood(motion: motion, center: DrapeCord.thumb)
                 DrapeCord(dhikr: tasbih.dhikr, motion: motion)
-                CountSurface(session: session, motion: motion, travel: CGVector(dx: -DrapeCord.diameter, dy: 0))
+                CountSurface(session: session, motion: motion)
             }
             .ignoresSafeArea()
 
@@ -32,7 +34,7 @@ struct DrapeCounter: View {
                 TopBar(today: store.today)
                 Button { isChoosing = true } label: {
                     VStack(spacing: 8) {
-                        PhraseWords(phrase: tasbih.phase, alignment: .center)
+                        PhraseWords(phrase: tasbih.phase)
                         Image(systemName: "chevron.down")
                             .bold()
                             .foregroundStyle(palette.mute)
@@ -57,7 +59,7 @@ struct DrapeCounter: View {
                 PhaseBars(tasbih: tasbih)
                     .containerRelativeFrame(.horizontal) { width, _ in width * 0.5 }
                     .allowsHitTesting(false)
-                CountControls(session: session)
+                CountControls(session: session, onPocket: onPocket)
                     .padding(.top, 24)
                     .padding(.bottom, 8)
             }
