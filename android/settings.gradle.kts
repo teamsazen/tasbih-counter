@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Khafi"
+rootProject.name = "TasbihCounter"
 include(":app", ":core")

@@ -6,8 +6,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="45.56" android:centerY="62.21" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -16,8 +16,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="40.06" android:centerY="55.33" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -26,8 +26,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="36.59" android:centerY="47.16" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -36,8 +36,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="36.38" android:centerY="38.43" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -46,8 +46,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="40.65" android:centerY="30.78" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -56,8 +56,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="48.34" android:centerY="26.63" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -66,8 +66,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="57.08" android:centerY="26.62" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -76,8 +76,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="64.79" android:centerY="30.74" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -86,8 +86,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="69.08" android:centerY="38.37" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -96,8 +96,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="68.91" android:centerY="47.09" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -106,8 +106,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="65.45" android:centerY="55.27" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -116,8 +116,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="59.96" android:centerY="62.17" android:gradientRadius="6.69">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>
@@ -126,8 +126,8 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="52.29" android:centerY="67.96" android:gradientRadius="9.08">
                 <item android:offset="0" android:color="@color/bead_light" />
-                <item android:offset="0.45" android:color="@color/bead_mid" />
-                <item android:offset="0.82" android:color="@color/bead_deep" />
+                <item android:offset="0.28" android:color="@color/bead_mid" />
+                <item android:offset="0.75" android:color="@color/bead_deep" />
                 <item android:offset="1" android:color="@color/bead_edge" />
             </gradient>
         </aapt:attr>

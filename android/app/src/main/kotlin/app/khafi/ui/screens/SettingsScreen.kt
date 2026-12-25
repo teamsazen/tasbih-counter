@@ -142,7 +142,7 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
             }
 
             Card {
-                Words("No account, and Khafi never goes online. Only your phone's own backup may keep a copy.", type.body)
+                Words("No account, and the app never goes online. Only your phone's own backup may keep a copy.", type.body)
                 if (clearing) {
                     Words("Clear every day you have counted? This cannot be undone.", type.body, color = colors.mute)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -157,7 +157,7 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
                     MainButton("Clear history", Modifier.fillMaxWidth(), fill = colors.ground, ink = colors.ink) { clearing = true }
                 }
             }
-            Words("Khafi ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", type.label, Modifier.padding(4.dp), color = colors.mute)
+            Words("Tasbih Counter ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", type.label, Modifier.padding(4.dp), color = colors.mute)
         }
     }
 }

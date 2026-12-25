@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Khafi</string>
+    <string name="app_name">Tasbih Counter</string>
     <string name="widget_description">Count from your home screen</string>
     <string name="reminder_channel">Daily reminder</string>
     <string name="reminder_title">A quiet moment for dhikr</string>
