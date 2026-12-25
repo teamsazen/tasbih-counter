@@ -52,10 +52,12 @@ import app.khafi.ui.motion.Anchor
 import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.motion.Odometer
 import app.khafi.ui.motion.SpringValue
+import app.khafi.ui.motion.trimRoll
 import app.khafi.ui.parts.Card
 import app.khafi.ui.parts.Moving
 import app.khafi.ui.parts.TopBar
 import app.khafi.ui.parts.Words
+import app.khafi.ui.parts.fadeTop
 import app.khafi.ui.strand.bead
 import app.khafi.ui.strand.rememberBeads
 import app.khafi.ui.theme.Khafi
@@ -83,14 +85,15 @@ fun HistoryScreen(history: History, all: List<Tasbih>, material: Material, onBac
     LaunchedEffect(count) { roll.aim(count.toFloat(), 120f, 1f) }
     LaunchedEffect(Unit) { roll.run() }
 
+    val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().background(colors.ground)) {
         TopBar("History", onBack)
         Column(
-            Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
+            Modifier.fadeTop(scroll).verticalScroll(scroll).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
             Arrangement.spacedBy(12.dp),
         ) {
             Column(Modifier.padding(start = 4.dp, bottom = 8.dp)) {
-                Odometer({ roll.value }, count, type.number.copy(fontSize = 88.sp), colors.ink, anchor = Anchor.Start, places = 5)
+                Odometer({ roll.value }, count, type.number.copy(fontSize = 88.sp), colors.ink, Modifier.trimRoll(), Anchor.Start, places = 5)
                 Moving(day, align = Alignment.CenterStart) { Words(dayName(it, today), type.body, color = colors.mute) }
             }
 

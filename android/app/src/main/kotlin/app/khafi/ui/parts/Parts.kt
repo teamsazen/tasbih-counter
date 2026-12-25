@@ -3,6 +3,7 @@ package app.khafi.ui.parts
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -127,7 +133,7 @@ fun Toggle(checked: Boolean, label: String, onChange: (Boolean) -> Unit, modifie
     val colors = Khafi.colors
     val travel by animateDpAsState(if (checked) 24.dp else 0.dp, Springs.bouncy(), label = "knob")
     val track by animateColorAsState(if (checked) colors.accent else colors.line, Springs.smooth(), label = "track")
-    val knob by animateColorAsState(if (checked) colors.onAccent else colors.raised, Springs.smooth(), label = "knobColor")
+    val knob by animateColorAsState(if (checked) colors.onAccent else colors.mute, Springs.smooth(), label = "knobColor")
     Box(
         modifier
             .pressable(role = Role.Switch, touch = null) {
@@ -177,6 +183,17 @@ fun <T> Segments(options: List<T>, selected: T, label: (T) -> String, onSelect: 
             }
         }
     }
+}
+
+/** Lets scrolling content melt away under the title. */
+fun Modifier.fadeTop(state: ScrollState) = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+    drawContent()
+    val edge = 20.dp.toPx()
+    val hidden = (state.value / edge).coerceIn(0f, 1f)
+    drawRect(
+        Brush.verticalGradient(listOf(Color.Black.copy(alpha = 1f - hidden), Color.Black), endY = edge),
+        blendMode = BlendMode.DstIn,
+    )
 }
 
 @Composable

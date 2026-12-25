@@ -51,6 +51,7 @@ import app.khafi.ui.parts.Toggle
 import app.khafi.ui.parts.TopBar
 import app.khafi.ui.parts.Wheel
 import app.khafi.ui.parts.Words
+import app.khafi.ui.parts.fadeTop
 import app.khafi.ui.theme.Khafi
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -68,10 +69,11 @@ fun SettingsScreen(settings: Settings, dark: Boolean, change: ((Settings) -> Set
         change { it.copy(reminder = granted) }
     }
 
+    val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().background(colors.ground)) {
         TopBar("Settings", onBack)
         Column(
-            Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
+            Modifier.fadeTop(scroll).verticalScroll(scroll).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
             Arrangement.spacedBy(12.dp),
         ) {
             Card {
