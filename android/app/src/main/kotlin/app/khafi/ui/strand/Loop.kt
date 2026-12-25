@@ -30,6 +30,10 @@ import kotlin.math.sin
 
 private const val BEADS = 33
 
+/** The loop's place on screen, as parts of the height. */
+const val LOOP_MIDDLE = 0.35f
+private const val LOOP_HALF = 0.225f
+
 /** Bead centres on a hanging loop, evenly spaced, in a box where the loop is 2 tall. */
 private val loopPoints: List<Offset> = run {
     // A teardrop: round where it hangs, pinched where the ends meet.
@@ -60,8 +64,8 @@ fun HangingLoop(
 ) {
     val beads = rememberBeads(material)
     Canvas(modifier) {
-        val unit = size.height * 0.40f
-        val middle = Offset(size.width / 2, size.height * 0.45f)
+        val unit = size.height * LOOP_HALF
+        val middle = Offset(size.width / 2, size.height * LOOP_MIDDLE)
         val angle = lean() * PI.toFloat() / 180f
         val diameter = unit * 0.152f
 
@@ -74,6 +78,8 @@ fun HangingLoop(
         }
 
         val points = loopPoints.map(::place)
+        // It hangs from somewhere above the screen.
+        drawLine(palette.ink, Offset(middle.x, 0f), middle - Offset(0f, unit), 2.dp.toPx(), alpha = if (ghost) 0.2f else 0.5f)
         for (i in points.indices) {
             drawLine(palette.ink, points[i], points[(i + 1) % points.size].let { if (i == points.lastIndex) place(Offset(0f, 1.02f)) else it }, 2.dp.toPx(), alpha = if (ghost) 0.2f else 0.5f)
         }
@@ -96,7 +102,7 @@ private fun DrawScope.tassel(knot: Offset, unit: Float, angle: Float, palette: P
     val threads = 13
     for (i in 0 until threads) {
         val spread = (i - (threads - 1) / 2f) / threads
-        val length = unit * (0.34f - 0.05f * kotlin.math.abs(spread))
+        val length = unit * (0.36f - 0.05f * kotlin.math.abs(spread))
         val a = angle * 1.6f
         val end = start + Offset(spread * unit * 0.2f - sin(a) * length, cos(a) * length)
         val color = if (i % 3 == 0) palette.ink else material.bead

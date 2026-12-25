@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
@@ -105,11 +106,21 @@ fun StrandHome(
                                 )
                             },
                     )
+                    if (tasbih != null) {
+                        Box(
+                            Modifier.align(BiasAlignment(0f, LOOP_MIDDLE * 2 - 1f - 0.03f)).fillMaxWidth(0.5f).graphicsLayer {
+                                alpha = 1f - (offset().absoluteValue * 1.6f).coerceIn(0f, 1f)
+                            },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Words(tasbih.phase.arabic, type.arabic.copy(textAlign = TextAlign.Center), Modifier.travels("arabic-${tasbih.id}"), maxLines = 3)
+                        }
+                    }
                     Column(
                         Modifier
                             .align(Alignment.BottomCenter)
                             .navigationBarsPadding()
-                            .padding(start = 24.dp, end = 24.dp, bottom = 108.dp)
+                            .padding(start = 24.dp, end = 24.dp, bottom = 116.dp)
                             .fillMaxWidth()
                             .graphicsLayer {
                                 // Words trail the beads a little.
@@ -123,7 +134,6 @@ fun StrandHome(
                             Words("Your own dhikr", type.title.copy(textAlign = TextAlign.Center))
                             Words("Choose the words, the count and the beads.", type.body.copy(textAlign = TextAlign.Center), color = Khafi.colors.mute)
                         } else {
-                            Words(tasbih.phase.arabic, type.arabic.copy(textAlign = TextAlign.Center), Modifier.travels("arabic-${tasbih.id}"), maxLines = 2)
                             Words(tasbih.name, type.title.copy(textAlign = TextAlign.Center), maxLines = 2)
                             Words(tasbih.status(), type.body.copy(textAlign = TextAlign.Center), color = Khafi.colors.mute)
                         }
