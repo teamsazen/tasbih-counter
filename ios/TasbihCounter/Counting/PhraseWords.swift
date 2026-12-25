@@ -4,14 +4,13 @@ import TasbihCore
 /// The words being said. They move up and out when the dhikr goes on to the next phrase.
 struct PhraseWords: View {
     let phrase: Phase
-    let alignment: HorizontalAlignment
 
     @Environment(\.palette) private var palette
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        ZStack(alignment: Alignment(horizontal: alignment, vertical: .top)) {
-            VStack(alignment: alignment, spacing: 4) {
+        ZStack(alignment: .top) {
+            VStack(spacing: 4) {
                 Text(phrase.arabic)
                     .font(Style.arabic(36))
                 Text(phrase.latin)
@@ -22,7 +21,7 @@ struct PhraseWords: View {
                         .foregroundStyle(palette.mute)
                 }
             }
-            .multilineTextAlignment(alignment == .leading ? .leading : .center)
+            .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .id(phrase)
             .transition(reduceMotion ? .opacity : .asymmetric(
