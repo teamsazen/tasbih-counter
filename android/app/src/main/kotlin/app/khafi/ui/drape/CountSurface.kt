@@ -55,7 +55,7 @@ private fun Modifier.counting(state: CountState, motion: CordMotion, label: Stri
             customActions = listOf(CustomAccessibilityAction("Undo") { state.undo() })
         }
         .pointerInput(state, motion) {
-            val bead = BeadSize.toPx()
+            val bead = BeadSize.toPx() * GAP
             fun take(step: Int?) {
                 if (step == 1) state.count() else if (step != null) state.undo()
             }

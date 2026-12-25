@@ -6,10 +6,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.unit.IntSize
 import app.khafi.ui.theme.Palette
-import kotlin.math.roundToInt
 
 private val Brass = Color(0xFFC79A3E)
 private val BrassLight = Color(0xFFF3DC9A)
@@ -48,11 +47,16 @@ private fun DrawScope.image(
     size: Size,
     alpha: Float,
     filter: ColorFilter?,
-) = drawImage(
-    image = image,
-    dstOffset = IntOffset((center.x - size.width / 2).roundToInt(), (center.y - size.height / 2).roundToInt()),
-    dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
-    alpha = alpha,
-    colorFilter = filter,
-    filterQuality = FilterQuality.Medium,
-)
+) = withTransform({
+    // Not rounded to whole pixels, which would make slow beads tremble.
+    translate(center.x - size.width / 2, center.y - size.height / 2)
+    scale(size.width / image.width, size.height / image.height, Offset.Zero)
+}) {
+    drawImage(
+        image = image,
+        dstSize = IntSize(image.width, image.height),
+        alpha = alpha,
+        colorFilter = filter,
+        filterQuality = FilterQuality.Medium,
+    )
+}

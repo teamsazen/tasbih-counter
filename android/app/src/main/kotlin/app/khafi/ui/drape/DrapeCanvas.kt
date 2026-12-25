@@ -25,7 +25,8 @@ val BeadSize = 78.dp
 const val THUMB_X = 0.5f
 const val THUMB_Y = 0.7f
 
-private const val GAP = 1.5f
+/** How far a bead goes to pass the thumb, in beads. A finger that goes this far takes it along. */
+const val GAP = 1.5f
 
 /** How many beads it takes to get noticeably smaller. */
 private const val DEPTH = 7f
@@ -95,10 +96,8 @@ private fun offset(distance: Float): Float {
     return when {
         distance >= 0f -> GAP / 2 + length(distance)
         distance <= -1f -> -GAP / 2 - length(-distance - 1f)
-        else -> {
-            val t = -distance
-            GAP / 2 - GAP * t * t * (3 - 2 * t)
-        }
+        // Even, so the bead stays exactly under the finger.
+        else -> GAP / 2 + GAP * distance
     }
 }
 

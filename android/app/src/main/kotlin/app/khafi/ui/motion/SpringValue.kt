@@ -41,10 +41,11 @@ class SpringValue(start: Float, private var stiffness: Float = 520f, private var
 
     suspend fun run() {
         for (signal in wake) {
-            var last = withFrameNanos { it }
+            // The first frame already moves, or a bead would stop for a moment when a finger lets go.
+            var last = 0L
             while (abs(value - goal) > REST || abs(velocity) > REST * 20) {
                 withFrameNanos { now ->
-                    var left = ((now - last) / 1e9f).coerceAtMost(0.05f)
+                    var left = if (last == 0L) FRAME else ((now - last) / 1e9f).coerceAtMost(0.05f)
                     last = now
                     var x = value
                     while (left > 0f) {
@@ -63,6 +64,7 @@ class SpringValue(start: Float, private var stiffness: Float = 520f, private var
 
     private companion object {
         const val REST = 0.001f
+        const val FRAME = 1 / 90f
         const val STEP = 1 / 480f
     }
 }
