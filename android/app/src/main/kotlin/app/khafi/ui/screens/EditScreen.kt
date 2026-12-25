@@ -62,6 +62,7 @@ import app.khafi.ui.parts.MainButton
 import app.khafi.ui.parts.Segments
 import app.khafi.ui.parts.TopBar
 import app.khafi.ui.parts.Words
+import app.khafi.ui.parts.fadeTop
 import app.khafi.ui.strand.bead
 import app.khafi.ui.strand.rememberBeads
 import app.khafi.ui.theme.Khafi
@@ -105,10 +106,11 @@ fun EditScreen(
     KhafiTheme(design, material, dark) {
         val type = Khafi.type
         val colors = Khafi.colors
+        val scroll = rememberScrollState()
         Column(Modifier.fillMaxSize().background(colors.ground).imePadding()) {
             TopBar(if (editing == null) "New dhikr" else "Edit", onBack)
             Column(
-                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
+                Modifier.weight(1f).fadeTop(scroll).verticalScroll(scroll).padding(bottom = 24.dp),
                 Arrangement.spacedBy(28.dp),
             ) {
                 BeadPicker(material) { material = it }
@@ -265,7 +267,7 @@ private fun Field(
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (state.text.isEmpty()) Words(placeholder, Khafi.type.body.copy(textAlign = style.textAlign), Modifier.fillMaxWidth(), color = colors.mute)
-                field()
+                Box(Modifier.fillMaxWidth(), propagateMinConstraints = true) { field() }
             }
         },
     )
