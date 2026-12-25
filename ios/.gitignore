@@ -4,3 +4,5 @@ build/
 Config/Local.xcconfig
 .DS_Store
 TasbihCounter/Info.plist
+TasbihWidget/Info.plist
+*.entitlements

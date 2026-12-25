@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 struct RootView: View {
     @Environment(TasbihStore.self) private var store
@@ -7,10 +8,16 @@ struct RootView: View {
 
     var body: some View {
         ThemedView(material: store.settings.beads) {
-            switch store.settings.design {
-            case .strand: StrandView()
-            case .drape: DrapeView()
+            ZStack {
+                if store.settings.hasSeenWelcome {
+                    DrapeView()
+                        .transition(CoverTransition())
+                } else {
+                    WelcomeView()
+                        .transition(CoverTransition())
+                }
             }
+            .animation(Style.smooth, value: store.settings.hasSeenWelcome)
         }
         .preferredColorScheme(store.settings.theme.colorScheme)
         .onChange(of: scenePhase, initial: true, followScene)
@@ -22,8 +29,15 @@ struct RootView: View {
 
     private func followScene() {
         switch scenePhase {
-        case .active: hand.haptics.start()
-        case .background: hand.haptics.stop()
+        case .active:
+            hand.haptics.start()
+            Task { await store.reload() }
+        case .background:
+            hand.haptics.stop()
+            Task {
+                await store.finishSaving()
+                WidgetCenter.shared.reloadAllTimelines()
+            }
         default: break
         }
     }
