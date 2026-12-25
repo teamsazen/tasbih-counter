@@ -37,6 +37,7 @@ import app.khafi.ui.motion.Anchor
 import app.khafi.ui.motion.Odometer
 import app.khafi.ui.motion.SpringValue
 import app.khafi.ui.motion.Springs
+import app.khafi.ui.motion.trimRoll
 import app.khafi.ui.theme.Khafi
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -60,7 +61,7 @@ fun CountNumber(tasbih: Tasbih, style: TextStyle, color: Color, anchor: Anchor, 
     val current = rememberUpdatedState(slot.stage)
     AnimatedContent(
         targetState = slot,
-        modifier = modifier,
+        modifier = modifier.trimRoll(),
         contentKey = { it.stage },
         contentAlignment = if (anchor == Anchor.Start) Alignment.CenterStart else Alignment.Center,
         transitionSpec = {

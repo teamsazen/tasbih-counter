@@ -69,7 +69,7 @@ data class Type(
 )
 
 private val ringType = Type(
-    number = TextStyle(fontFamily = Lexend, fontWeight = FontWeight(300), fontSize = 96.sp, letterSpacing = (-0.03).em),
+    number = TextStyle(fontFamily = Lexend, fontWeight = FontWeight(300), fontSize = 96.sp, lineHeight = 1.1.em, letterSpacing = (-0.03).em),
     title = TextStyle(fontFamily = Lexend, fontWeight = FontWeight(600), fontSize = 28.sp, lineHeight = 36.sp, letterSpacing = (-0.02).em),
     heading = TextStyle(fontFamily = Lexend, fontWeight = FontWeight(600), fontSize = 17.sp, lineHeight = 24.sp),
     body = TextStyle(fontFamily = Lexend, fontWeight = FontWeight(400), fontSize = 15.sp, lineHeight = 22.sp),
@@ -78,7 +78,7 @@ private val ringType = Type(
 )
 
 private val strandType = Type(
-    number = TextStyle(fontFamily = InstrumentNarrow, fontWeight = FontWeight(700), fontSize = 200.sp, letterSpacing = (-0.04).em),
+    number = TextStyle(fontFamily = InstrumentNarrow, fontWeight = FontWeight(700), fontSize = 188.sp, lineHeight = 0.96.em, letterSpacing = (-0.04).em),
     title = TextStyle(fontFamily = InstrumentNarrow, fontWeight = FontWeight(700), fontSize = 44.sp, lineHeight = 44.sp, letterSpacing = (-0.02).em),
     heading = TextStyle(fontFamily = Instrument, fontWeight = FontWeight(600), fontSize = 18.sp, lineHeight = 24.sp),
     body = TextStyle(fontFamily = Instrument, fontWeight = FontWeight(400), fontSize = 16.sp, lineHeight = 23.sp),
