@@ -1,7 +1,8 @@
 package app.khafi.ui.strand
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,6 +26,8 @@ import app.khafi.ui.theme.bead
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.sin
 
 /**
@@ -42,7 +45,7 @@ class StrandMotion(start: Int) {
     val value get() = place.value + pull
     val entered get() = drop.value
 
-    suspend fun enter() = drop.animateTo(1f, spring(dampingRatio = 0.72f, stiffness = 70f))
+    suspend fun enter() = drop.animateTo(1f, tween(ENTER_MS, easing = LinearEasing))
 
     fun follow(total: Int) {
         // A reset runs the beads back in one sweep instead of a snap.
@@ -90,6 +93,15 @@ fun rememberStrandMotion(total: Int): StrandMotion {
 
 val BeadSize = 62.dp
 
+private const val ENTER_MS = 950
+
+/** Falls, bumps the bead below and comes to rest at exactly 1. */
+private fun landing(t: Float): Float = when {
+    t <= 0f -> 0f
+    t >= 1f -> 1f
+    else -> 1f - exp(-6.5f * t) * cos(8.5f * t) * (1f - t * t * t)
+}
+
 /** The cord seen up close: beads waiting above the thumb, counted ones resting below. */
 @Composable
 fun StrandCanvas(tasbih: Tasbih, motion: StrandMotion, modifier: Modifier = Modifier, x: Float = 0.78f, thumb: Float = 0.56f) {
@@ -134,9 +146,9 @@ fun StrandCanvas(tasbih: Tasbih, motion: StrandMotion, modifier: Modifier = Modi
         val last = (p + anchor / pitch + 2).toInt()
         for (index in last downTo first) {
             val d = index - p
-            val waiting = ((d + 1f) / 8f).coerceIn(0f, 1f)
-            val late = (motion.entered * 1.6f - waiting * 0.6f).coerceIn(0f, 1.2f)
-            val fall = if (d >= -1f) (1f - late) * -h * 0.75f else (1f - motion.entered.coerceIn(0f, 1f)) * h * 0.35f
+            // Waiting beads drop in from above, the lowest one first.
+            val order = ((d + 1f) / 9f).coerceIn(0f, 1f) * 0.45f
+            val fall = if (d >= -1f) -h * 0.8f * (1f - landing((motion.entered - order) / 0.55f)) else h * 0.4f * (1f - landing(motion.entered))
             val y = yOf(d) + fall
             if (y < -size1 * 1.2f || y > h + size1 * 1.2f) continue
             val center = Offset(cordX(y), y)

@@ -37,8 +37,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.khafi.core.Signal
 import app.khafi.data.Tasbih
+import app.khafi.feel.Touch
 import app.khafi.ui.CountState
 import app.khafi.ui.motion.Anchor
+import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.parts.CountControls
 import app.khafi.ui.parts.CountNumber
 import app.khafi.ui.parts.IconButton
@@ -48,6 +50,7 @@ import app.khafi.ui.parts.PhaseBars
 import app.khafi.ui.parts.Words
 import app.khafi.ui.theme.Khafi
 import app.khafi.ui.travels
+import kotlinx.coroutines.delay
 
 /**
  * The counter as a cord of beads. Tap anywhere, or put a thumb down and pull
@@ -58,9 +61,15 @@ fun StrandCounter(tasbih: Tasbih, state: CountState, onBack: () -> Unit, onPocke
     val colors = Khafi.colors
     val type = Khafi.type
     val motion = rememberStrandMotion(tasbih.total)
+    val haptics = LocalHaptics.current
     val flood = remember { Animatable(1f) }
     val position = tasbih.position
 
+    // Feel the beads arrive.
+    LaunchedEffect(Unit) {
+        delay(300)
+        haptics.touch(Touch.Land)
+    }
     LaunchedEffect(state.beats) {
         if (state.beats == 0) return@LaunchedEffect
         motion.nudge(if (state.beats % 2 == 0) 0.7f else -0.7f)
