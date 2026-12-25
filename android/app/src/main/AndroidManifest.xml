@@ -19,6 +19,7 @@
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.Khafi.Splash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
