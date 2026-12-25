@@ -1,5 +1,6 @@
 package app.khafi.feel
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AudioAttributes
 import android.os.Build
@@ -20,6 +21,8 @@ import kotlin.math.roundToInt
 /** Small touches for the interface itself. Counting has its own three signals. */
 enum class Touch { Press, Select, Detent, On, Off, Undo, Confirm, Reject, Land }
 
+// Primitives are plain numbers, only played once the phone says it supports them.
+@SuppressLint("InlinedApi", "WrongConstant")
 class Haptics(context: Context) {
     private val vibrator: Vibrator =
         if (Build.VERSION.SDK_INT >= 31) {
