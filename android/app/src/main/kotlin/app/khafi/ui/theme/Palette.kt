@@ -7,7 +7,10 @@ import app.khafi.data.Material
 
 @Immutable
 data class Palette(
+    val material: Material,
     val dark: Boolean,
+    /** The base colour of the bead itself. */
+    val bead: Color,
     val ground: Color,
     val surface: Color,
     val ink: Color,
@@ -18,18 +21,6 @@ data class Palette(
     val onAccent: Color,
     /** The accent when it has to be read as text. */
     val accentInk: Color,
-)
-
-fun lerp(a: Palette, b: Palette, t: Float) = Palette(
-    dark = if (t < 0.5f) a.dark else b.dark,
-    ground = lerp(a.ground, b.ground, t),
-    surface = lerp(a.surface, b.surface, t),
-    ink = lerp(a.ink, b.ink, t),
-    mute = lerp(a.mute, b.mute, t),
-    line = lerp(a.line, b.line, t),
-    accent = lerp(a.accent, b.accent, t),
-    onAccent = lerp(a.onAccent, b.onAccent, t),
-    accentInk = lerp(a.accentInk, b.accentInk, t),
 )
 
 /** There is no fixed palette. The whole screen takes the colour of the beads. */
@@ -52,7 +43,9 @@ fun beadPalette(material: Material, dark: Boolean): Palette {
         // Dark beads can't light a dark surface on their own.
         val lift = lerp(bead, field, 0.3f)
         Palette(
+            material = material,
             dark = true,
+            bead = bead,
             ground = deep,
             surface = lerp(deep, lift, 0.16f),
             ink = glow,
@@ -64,7 +57,9 @@ fun beadPalette(material: Material, dark: Boolean): Palette {
         )
     } else {
         Palette(
+            material = material,
             dark = false,
+            bead = bead,
             ground = field,
             surface = lerp(field, Color.White, 0.42f),
             ink = deep,
@@ -77,8 +72,7 @@ fun beadPalette(material: Material, dark: Boolean): Palette {
     }
 }
 
-/** The base colour of the bead itself. */
-val Material.bead: Color
+private val Material.bead: Color
     get() = when (this) {
         Material.Jade -> Color(0xFF2F8F63)
         Material.Amber -> Color(0xFFD06A08)

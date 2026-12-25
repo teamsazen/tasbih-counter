@@ -85,11 +85,7 @@ fun ThemeMode.isDark() = when (this) {
 @Composable
 fun KhafiTheme(material: Material, dark: Boolean, content: @Composable () -> Unit) {
     val target = remember(material, dark) { beadPalette(material, dark) }
-    ProvidePalette(target.animated(), content)
-}
-
-@Composable
-fun ProvidePalette(palette: Palette, content: @Composable () -> Unit) {
+    val palette = target.animated()
     val scheme = (if (palette.dark) darkColorScheme() else lightColorScheme()).copy(
         primary = palette.accent,
         onPrimary = palette.onAccent,

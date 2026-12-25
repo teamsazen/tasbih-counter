@@ -18,13 +18,13 @@ object Phrases {
 }
 
 val presets: List<Tasbih> = listOf(
-    preset(1, "Tasbih Fatimah", Material.Jade,
+    preset(1, "Tasbih Fatimah",
         Phrases.subhanAllah.copy(target = 33), Phrases.alhamdulillah.copy(target = 33), Phrases.allahuAkbar.copy(target = 34)),
-    preset(2, "Istighfar", Material.Amber, Phrases.istighfar.copy(target = 100)),
-    preset(3, "Salawat", Material.Carnelian, Phrases.salawat.copy(target = 100)),
-    preset(4, "Tahlil", Material.Turquoise, Phrases.tahlil.copy(target = 100)),
-    preset(5, "Free count", Material.Olive, Phrases.subhanAllah),
+    preset(2, "Istighfar", Phrases.istighfar.copy(target = 100)),
+    preset(3, "Salawat", Phrases.salawat.copy(target = 100)),
+    preset(4, "Tahlil", Phrases.tahlil.copy(target = 100)),
+    preset(5, "Free count", Phrases.subhanAllah),
 )
 
-private fun preset(id: Long, name: String, material: Material, vararg phases: Phase) =
-    Tasbih(Dhikr(id, name, phases.toList()), material, builtIn = true)
+private fun preset(id: Long, name: String, vararg phases: Phase) =
+    Tasbih(Dhikr(id, name, phases.toList()), builtIn = true)

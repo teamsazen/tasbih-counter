@@ -22,7 +22,6 @@ import app.khafi.core.Signal
 import app.khafi.data.Tasbih
 import app.khafi.ui.motion.SpringValue
 import app.khafi.ui.theme.Khafi
-import app.khafi.ui.theme.bead
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
@@ -106,7 +105,7 @@ private fun landing(t: Float): Float = when {
 @Composable
 fun StrandCanvas(tasbih: Tasbih, motion: StrandMotion, modifier: Modifier = Modifier, x: Float = 0.78f, thumb: Float = 0.56f) {
     val palette = Khafi.colors
-    val beads = rememberBeads(tasbih.material)
+    val beads = rememberBeads()
     val dhikr = tasbih.dhikr
     val marks = remember(dhikr) { HashMap<Int, Signal>() }
 
@@ -152,7 +151,7 @@ fun StrandCanvas(tasbih: Tasbih, motion: StrandMotion, modifier: Modifier = Modi
             val y = yOf(d) + fall
             if (y < -size1 * 1.2f || y > h + size1 * 1.2f) continue
             val center = Offset(cordX(y), y)
-            bead(beads, index, center, size1, palette, tasbih.material.bead)
+            bead(beads, index, center, size1, palette)
             val mark = marks.getOrPut(index) { Counter.signal(dhikr, index + 1) }
             if (mark != Signal.Tick) {
                 val thick = 7.dp.toPx()

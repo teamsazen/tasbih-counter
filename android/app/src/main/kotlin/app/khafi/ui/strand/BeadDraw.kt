@@ -21,11 +21,10 @@ fun DrawScope.bead(
     center: Offset,
     diameter: Float,
     palette: Palette,
-    fallback: Color,
     alpha: Float = 1f,
 ) {
     if (set == null) {
-        drawCircle(fallback, diameter / 2, center, alpha = alpha)
+        drawCircle(palette.bead, diameter / 2, center, alpha = alpha)
         return
     }
     val shade = if (palette.dark) Color.Black else palette.ink

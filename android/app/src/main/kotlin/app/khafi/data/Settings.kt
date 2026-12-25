@@ -24,6 +24,7 @@ enum class Strength(val label: String, val scale: Float) {
 
 @Immutable
 data class Settings(
+    val beads: Material = Material.Jade,
     val theme: ThemeMode = ThemeMode.System,
     val vibration: Boolean = true,
     val strength: Strength = Strength.Medium,
@@ -48,6 +49,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
         scope.launch {
             context.dataStore.edit { prefs ->
                 val new = block(prefs.toSettings())
+                prefs[BEADS] = new.beads.ordinal
                 prefs[THEME] = new.theme.ordinal
                 prefs[VIBRATION] = new.vibration
                 prefs[STRENGTH] = new.strength.ordinal
@@ -65,6 +67,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
     private fun Preferences.toSettings(): Settings {
         val base = Settings()
         return Settings(
+            beads = Material.entries.getOrElse(this[BEADS] ?: -1) { base.beads },
             theme = ThemeMode.entries.getOrElse(this[THEME] ?: -1) { base.theme },
             vibration = this[VIBRATION] ?: base.vibration,
             strength = Strength.entries.getOrElse(this[STRENGTH] ?: -1) { base.strength },
@@ -79,6 +82,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
     }
 
     private companion object {
+        val BEADS = intPreferencesKey("beads")
         val THEME = intPreferencesKey("theme")
         val VIBRATION = booleanPreferencesKey("vibration")
         val STRENGTH = intPreferencesKey("strength")

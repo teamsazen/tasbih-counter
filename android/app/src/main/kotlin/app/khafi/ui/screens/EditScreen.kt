@@ -1,8 +1,6 @@
 package app.khafi.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +23,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,10 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -48,12 +42,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.khafi.core.Dhikr
 import app.khafi.core.Phase
-import app.khafi.data.Material
 import app.khafi.data.Phrases
 import app.khafi.data.Tasbih
 import app.khafi.feel.Touch
 import app.khafi.ui.motion.LocalHaptics
-import app.khafi.ui.motion.Springs
 import app.khafi.ui.motion.pressable
 import app.khafi.ui.parts.IconButton
 import app.khafi.ui.parts.Icons
@@ -62,21 +54,16 @@ import app.khafi.ui.parts.Segments
 import app.khafi.ui.parts.TopBar
 import app.khafi.ui.parts.Words
 import app.khafi.ui.parts.fadeTop
-import app.khafi.ui.strand.bead
-import app.khafi.ui.strand.rememberBeads
 import app.khafi.ui.theme.Khafi
-import app.khafi.ui.theme.KhafiTheme
-import app.khafi.ui.theme.bead
 
 private enum class Goal(val label: String, val count: Int?) { A("33", 33), B("99", 99), C("100", 100), Own("Own", 0), Free("Free", null) }
 
 private const val MAX_TARGET = 10_000
 
-/** Makes or changes a dhikr. The whole screen previews the chosen beads. */
+/** Makes or changes a dhikr. */
 @Composable
 fun EditScreen(
     editing: Tasbih?,
-    dark: Boolean,
     nextId: () -> Long,
     onSave: (Tasbih) -> Unit,
     onRemove: (Tasbih) -> Unit,
@@ -88,7 +75,6 @@ fun EditScreen(
     val latinField = rememberTextFieldState(first?.latin.orEmpty())
     val meaningField = rememberTextFieldState(first?.meaning.orEmpty())
     val nameField = rememberTextFieldState(editing?.name.orEmpty())
-    var material by rememberSaveable { mutableStateOf(editing?.material ?: Material.Lapis) }
     var goal by rememberSaveable {
         mutableStateOf(if (editing == null) Goal.A else Goal.entries.firstOrNull { it.count == first?.target } ?: Goal.Own)
     }
@@ -101,85 +87,80 @@ fun EditScreen(
     val target = if (goal == Goal.Own) ownField.text.toString().toIntOrNull() else goal.count
     val valid = manyPhrases || ((arabic.isNotBlank() || latin.isNotBlank()) && (goal == Goal.Free || (target ?: 0) in 1..MAX_TARGET))
 
-    KhafiTheme(material, dark) {
-        val type = Khafi.type
-        val colors = Khafi.colors
-        val scroll = rememberScrollState()
-        Column(Modifier.fillMaxSize().background(colors.ground).imePadding()) {
-            TopBar(if (editing == null) "New dhikr" else "Edit", onBack)
-            Column(
-                Modifier.weight(1f).fadeTop(scroll).verticalScroll(scroll).padding(bottom = 24.dp),
-                Arrangement.spacedBy(28.dp),
-            ) {
-                BeadPicker(material) { material = it }
-
-                if (!manyPhrases) {
-                    Section("Words") {
-                        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp), Arrangement.spacedBy(8.dp)) {
-                            Phrases.all.forEach { phrase ->
-                                val on = phrase.arabic == arabic
-                                Box(
-                                    Modifier
-                                        .pressable(role = Role.RadioButton, touch = Touch.Select) {
-                                            if (name.isBlank() || Phrases.all.any { it.latin == name }) nameField.setTextAndPlaceCursorAtEnd(phrase.latin)
-                                            arabicField.setTextAndPlaceCursorAtEnd(phrase.arabic)
-                                            latinField.setTextAndPlaceCursorAtEnd(phrase.latin)
-                                            meaningField.setTextAndPlaceCursorAtEnd(phrase.meaning)
-                                        }
-                                        .semantics { selected = on }
-                                        .heightIn(min = 48.dp)
-                                        .clip(Khafi.control)
-                                        .background(if (on) colors.accent else colors.surface)
-                                        .padding(horizontal = 20.dp, vertical = 14.dp),
-                                ) { Words(phrase.latin, type.label, color = if (on) colors.onAccent else colors.ink, maxLines = 1) }
-                            }
-                        }
-                        Column(Modifier.padding(horizontal = 24.dp), Arrangement.spacedBy(12.dp)) {
-                            Field(arabicField, "Arabic", type.arabic.copy(fontSize = 26.sp, lineHeight = 46.sp, textAlign = TextAlign.Start))
-                            Field(latinField, "Transliteration", type.body)
-                            Field(meaningField, "Meaning, if you like", type.body)
+    val type = Khafi.type
+    val colors = Khafi.colors
+    val scroll = rememberScrollState()
+    Column(Modifier.fillMaxSize().background(colors.ground).imePadding()) {
+        TopBar(if (editing == null) "New dhikr" else "Edit", onBack)
+        Column(
+            Modifier.weight(1f).fadeTop(scroll).verticalScroll(scroll).padding(bottom = 24.dp),
+            Arrangement.spacedBy(28.dp),
+        ) {
+            if (!manyPhrases) {
+                Section("Words") {
+                    Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp), Arrangement.spacedBy(8.dp)) {
+                        Phrases.all.forEach { phrase ->
+                            val on = phrase.arabic == arabic
+                            Box(
+                                Modifier
+                                    .pressable(role = Role.RadioButton, touch = Touch.Select) {
+                                        if (name.isBlank() || Phrases.all.any { it.latin == name }) nameField.setTextAndPlaceCursorAtEnd(phrase.latin)
+                                        arabicField.setTextAndPlaceCursorAtEnd(phrase.arabic)
+                                        latinField.setTextAndPlaceCursorAtEnd(phrase.latin)
+                                        meaningField.setTextAndPlaceCursorAtEnd(phrase.meaning)
+                                    }
+                                    .semantics { selected = on }
+                                    .heightIn(min = 48.dp)
+                                    .clip(Khafi.control)
+                                    .background(if (on) colors.accent else colors.surface)
+                                    .padding(horizontal = 20.dp, vertical = 14.dp),
+                            ) { Words(phrase.latin, type.label, color = if (on) colors.onAccent else colors.ink, maxLines = 1) }
                         }
                     }
-                    Section("Count") {
-                        Column(Modifier.padding(horizontal = 24.dp), Arrangement.spacedBy(12.dp)) {
-                            Box(Modifier.clip(Khafi.control).background(colors.surface)) {
-                                Segments(Goal.entries, goal, { it.label }, { goal = it })
-                            }
-                            AnimatedVisibility(goal == Goal.Own) { OwnTarget(ownField) }
-                            if (goal == Goal.Free) Words("No end. You feel a set signal every 33.", type.body, color = colors.mute)
-                        }
+                    Column(Modifier.padding(horizontal = 24.dp), Arrangement.spacedBy(12.dp)) {
+                        Field(arabicField, "Arabic", type.arabic.copy(fontSize = 26.sp, lineHeight = 46.sp, textAlign = TextAlign.Start))
+                        Field(latinField, "Transliteration", type.body)
+                        Field(meaningField, "Meaning, if you like", type.body)
                     }
                 }
-                Section("Name") {
-                    Box(Modifier.padding(horizontal = 24.dp)) { Field(nameField, latin.ifBlank { "After Fajr" }, type.body) }
-                }
-                if (editing != null) {
-                    MainButton(
-                        "Remove from home",
-                        Modifier.padding(horizontal = 24.dp).fillMaxWidth(),
-                        fill = colors.surface,
-                        ink = colors.ink,
-                    ) { onRemove(editing) }
+                Section("Count") {
+                    Column(Modifier.padding(horizontal = 24.dp), Arrangement.spacedBy(12.dp)) {
+                        Box(Modifier.clip(Khafi.control).background(colors.surface)) {
+                            Segments(Goal.entries, goal, { it.label }, { goal = it })
+                        }
+                        AnimatedVisibility(goal == Goal.Own) { OwnTarget(ownField) }
+                        if (goal == Goal.Free) Words("No end. You feel a set signal every 33.", type.body, color = colors.mute)
+                    }
                 }
             }
-            MainButton(
-                "Save",
-                Modifier.navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp).fillMaxWidth(),
-                enabled = valid,
-            ) {
-                val phases = if (manyPhrases) {
-                    editing!!.dhikr.phases
-                } else {
-                    listOf(Phase(arabic.ifBlank { latin }, latin, meaning, target.takeIf { goal != Goal.Free }))
-                }
-                onSave(
-                    Tasbih(
-                        dhikr = Dhikr(editing?.id ?: nextId(), name.ifBlank { latin.ifBlank { "My dhikr" } }, phases),
-                        material = material,
-                        builtIn = editing?.builtIn ?: false,
-                    ),
-                )
+            Section("Name") {
+                Box(Modifier.padding(horizontal = 24.dp)) { Field(nameField, latin.ifBlank { "After Fajr" }, type.body) }
             }
+            if (editing != null) {
+                MainButton(
+                    "Remove from home",
+                    Modifier.padding(horizontal = 24.dp).fillMaxWidth(),
+                    fill = colors.surface,
+                    ink = colors.ink,
+                ) { onRemove(editing) }
+            }
+        }
+        MainButton(
+            "Save",
+            Modifier.navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp).fillMaxWidth(),
+            enabled = valid,
+        ) {
+            val phases = if (manyPhrases) {
+                editing!!.dhikr.phases
+            } else {
+                listOf(Phase(arabic.ifBlank { latin }, latin, meaning, target.takeIf { goal != Goal.Free }))
+            }
+            onSave(
+                Tasbih(
+                    dhikr = Dhikr(editing?.id ?: nextId(), name.ifBlank { latin.ifBlank { "My dhikr" } }, phases),
+                    builtIn = editing?.builtIn ?: false,
+                ),
+            )
         }
     }
 }
@@ -189,36 +170,6 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Words(title, Khafi.type.heading, Modifier.padding(horizontal = 24.dp))
         content()
-    }
-}
-
-@Composable
-private fun BeadPicker(selected: Material, onSelect: (Material) -> Unit) {
-    val colors = Khafi.colors
-    val scroll = rememberScrollState()
-    val step = with(LocalDensity.current) { 80.dp.toPx() }
-    LaunchedEffect(selected) { scroll.animateScrollTo(((selected.ordinal - 1.8f) * step).toInt().coerceAtLeast(0), Springs.smooth()) }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.horizontalScroll(scroll).padding(horizontal = 20.dp), Arrangement.spacedBy(4.dp)) {
-            Material.entries.forEach { material ->
-                val on = material == selected
-                val beads = rememberBeads(material)
-                val grow by animateFloatAsState(if (on) 1f else 0.74f, Springs.bouncy(), label = "bead")
-                Canvas(
-                    Modifier
-                        .pressable(role = Role.RadioButton, touch = Touch.Land) { onSelect(material) }
-                        .semantics {
-                            this.selected = on
-                            contentDescription = "${material.label} beads"
-                        }
-                        .size(76.dp),
-                ) {
-                    drawCircle(colors.ink, size.width * 0.47f * grow, alpha = ((grow - 0.74f) / 0.26f).coerceIn(0f, 1f), style = Stroke(2.dp.toPx()))
-                    bead(beads, 1, center, size.width * 0.78f * grow, colors, material.bead)
-                }
-            }
-        }
-        Words(selected.label, Khafi.type.label, Modifier.padding(horizontal = 24.dp), color = colors.mute)
     }
 }
 

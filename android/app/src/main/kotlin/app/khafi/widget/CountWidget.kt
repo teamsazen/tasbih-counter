@@ -43,10 +43,13 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import app.khafi.MainActivity
 import app.khafi.R
+import app.khafi.data.Material
 import app.khafi.data.Tasbih
 import app.khafi.khafi
 import app.khafi.ui.strand.status
 import app.khafi.ui.theme.beadPalette
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 
 /** Counts the last used dhikr from the home screen, in the colour of its beads. */
 class CountWidget : GlanceAppWidget() {
@@ -54,18 +57,21 @@ class CountWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val store = context.khafi.store
+        val settings = context.khafi.settings.settings
         store.awaitLoaded()
+        settings.filterNotNull().first()
         provideContent {
             val all by store.all.collectAsState()
+            val beads = settings.collectAsState().value?.beads
             val tasbih = all.filter { !it.archived }.let { list -> list.maxByOrNull { it.lastUsed } ?: list.firstOrNull() }
-            if (tasbih != null) Content(context, tasbih)
+            if (tasbih != null && beads != null) Content(context, tasbih, beads)
         }
     }
 
     @Composable
-    private fun Content(context: Context, tasbih: Tasbih) {
-        val light = beadPalette(tasbih.material, dark = false)
-        val dark = beadPalette(tasbih.material, dark = true)
+    private fun Content(context: Context, tasbih: Tasbih, beads: Material) {
+        val light = beadPalette(beads, dark = false)
+        val dark = beadPalette(beads, dark = true)
         val ink = ColorProvider(light.ink, dark.ink)
         val mute = ColorProvider(light.mute, dark.mute)
         Row(

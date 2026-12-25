@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,7 +41,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.khafi.data.History
-import app.khafi.data.Material
 import app.khafi.data.Tasbih
 import app.khafi.data.onDay
 import app.khafi.data.stats
@@ -61,7 +58,6 @@ import app.khafi.ui.parts.fadeTop
 import app.khafi.ui.strand.bead
 import app.khafi.ui.strand.rememberBeads
 import app.khafi.ui.theme.Khafi
-import app.khafi.ui.theme.bead
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
@@ -73,7 +69,7 @@ import kotlin.math.sqrt
 private const val WEEKS = 5
 
 @Composable
-fun HistoryScreen(history: History, all: List<Tasbih>, material: Material, onBack: () -> Unit) {
+fun HistoryScreen(history: History, all: List<Tasbih>, onBack: () -> Unit) {
     val colors = Khafi.colors
     val type = Khafi.type
     val today = remember { LocalDate.now().toEpochDay() }
@@ -96,7 +92,7 @@ fun HistoryScreen(history: History, all: List<Tasbih>, material: Material, onBac
                 Moving(day, align = Alignment.CenterStart) { Words(dayName(it, today), type.body, color = colors.mute) }
             }
 
-            Card { DayGrid(history, today, day, material) { day = it } }
+            Card { DayGrid(history, today, day) { day = it } }
 
             val rows = history[day].orEmpty().filterValues { it > 0 }.toList().sortedByDescending { it.second }
             Card(Modifier.animateContentSize(spring(0.86f, 320f))) {
@@ -106,8 +102,7 @@ fun HistoryScreen(history: History, all: List<Tasbih>, material: Material, onBac
                 rows.forEach { (id, n) ->
                     val tasbih = all.firstOrNull { it.id == id }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(12.dp).clip(CircleShape).background((tasbih?.material ?: Material.Onyx).bead))
-                        Words(tasbih?.name ?: "Removed", type.body, Modifier.padding(horizontal = 12.dp).weight(1f), maxLines = 1)
+                        Words(tasbih?.name ?: "Removed", type.body, Modifier.padding(end = 12.dp).weight(1f), maxLines = 1)
                         Words("$n", type.heading)
                     }
                 }
@@ -138,10 +133,10 @@ private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
  * Each week is a cord, and its beads grow with the count.
  */
 @Composable
-private fun DayGrid(history: History, today: Long, selected: Long, material: Material, onSelect: (Long) -> Unit) {
+private fun DayGrid(history: History, today: Long, selected: Long, onSelect: (Long) -> Unit) {
     val haptics = LocalHaptics.current
     val colors = Khafi.colors
-    val beads = rememberBeads(material)
+    val beads = rememberBeads()
     val locale = LocalConfiguration.current.locales[0]
     val weekStart = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
     val first = remember(today, weekStart) {
@@ -213,7 +208,7 @@ private fun DayGrid(history: History, today: Long, selected: Long, material: Mat
                 if (n == 0) {
                     drawCircle(colors.ink, 4.dp.toPx() * late, at, alpha = 0.55f)
                 } else {
-                    bead(beads, day.toInt(), at, (18.dp.toPx() + 18.dp.toPx() * full) * late, colors, material.bead)
+                    bead(beads, day.toInt(), at, (18.dp.toPx() + 18.dp.toPx() * full) * late, colors)
                 }
                 if (day == selected) drawCircle(colors.ink, reach + 2.dp.toPx(), at, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
             }

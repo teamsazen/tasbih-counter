@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import android.graphics.Bitmap
 import app.khafi.data.Material
+import app.khafi.ui.theme.Khafi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
@@ -188,7 +189,7 @@ object BeadPainter {
 }
 
 @Composable
-fun rememberBeads(material: Material): BeadSet? {
+fun rememberBeads(material: Material = Khafi.colors.material): BeadSet? {
     val beads by produceState(BeadPainter.cached(material), material) { value = BeadPainter.load(material) }
     return beads
 }

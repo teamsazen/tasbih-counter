@@ -45,6 +45,7 @@ import app.khafi.khafi
 import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.motion.Springs
 import app.khafi.ui.motion.pressable
+import app.khafi.ui.parts.BeadPicker
 import app.khafi.ui.parts.Card
 import app.khafi.ui.parts.IconButton
 import app.khafi.ui.parts.Icons
@@ -81,6 +82,11 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
             Arrangement.spacedBy(12.dp),
         ) {
             Card {
+                Column {
+                    Words("Beads", type.heading)
+                    Words(settings.beads.label, type.label, color = colors.mute)
+                }
+                BeadPicker(settings.beads, { beads -> change { it.copy(beads = beads) } })
                 Words("Theme", type.heading)
                 Segments(ThemeMode.entries, settings.theme, { it.label }, { mode -> change { it.copy(theme = mode) } })
             }

@@ -14,7 +14,8 @@ data class DhikrRow(
     val name: String,
     val phases: String,
     val lap: Int,
-    val material: Int,
+    /** Unused since beads became one setting. Kept so old databases still open. */
+    val material: Int = 0,
     val builtIn: Boolean,
     val position: Int,
     val archived: Boolean = false,

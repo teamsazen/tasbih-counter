@@ -52,13 +52,12 @@ fun Root(app: KhafiApp) {
     if (all.isEmpty()) return
 
     val dark = settings.theme.isDark()
-    val material = all.filter { !it.archived }.maxByOrNull { it.lastUsed }?.material ?: Material.Jade
-    LaunchedEffect(Unit) { Material.entries.forEach { BeadPainter.load(it) } }
+    LaunchedEffect(Unit) { (listOf(settings.beads) + Material.entries).forEach { BeadPainter.load(it) } }
 
     CompositionLocalProvider(LocalHaptics provides app.haptics) {
-        KhafiTheme(material, dark) {
+        KhafiTheme(settings.beads, dark) {
             if (settings.onboarded) {
-                Screens(app, settings, all, material, dark)
+                Screens(app, settings, all, dark)
             } else {
                 BarIcons(dark)
                 WelcomeScreen(
@@ -71,7 +70,7 @@ fun Root(app: KhafiApp) {
 }
 
 @Composable
-private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, material: Material, dark: Boolean) {
+private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, dark: Boolean) {
     val stack = rememberNavBackStack(Screen.Home)
     val history by app.store.history.collectAsStateWithLifecycle()
     val shown = remember(all) { all.filter { !it.archived } }
@@ -102,7 +101,7 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                     entry<Screen.Home> {
                         val today = LocalDate.now().toEpochDay()
                         StrandHome(
-                            shown, dark, history.onDay(today),
+                            shown, history.onDay(today),
                             onOpen = { open(Screen.Count(it.id)) },
                             onEdit = { open(Screen.Edit(it.id)) },
                             onNew = { open(Screen.Edit()) },
@@ -113,9 +112,7 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                     entry<Screen.Count> { key ->
                         val tasbih = all.firstOrNull { it.id == key.id } ?: return@entry
                         val state = rememberCountState(key.id, settings)
-                        KhafiTheme(tasbih.material, dark) {
-                            StrandCounter(tasbih, state, onBack = ::back, onPocket = { open(Screen.Pocket(key.id)) })
-                        }
+                        StrandCounter(tasbih, state, onBack = ::back, onPocket = { open(Screen.Pocket(key.id)) })
                     }
                     entry<Screen.Pocket> { key ->
                         val tasbih = all.firstOrNull { it.id == key.id } ?: return@entry
@@ -124,7 +121,6 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                     entry<Screen.Edit> { key ->
                         EditScreen(
                             editing = remember { key.id?.let(app.store::find) },
-                            dark = dark,
                             nextId = app.store::nextId,
                             onSave = {
                                 if (key.id == null) app.store.add(it) else app.store.edit(it)
@@ -137,7 +133,7 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                             onBack = ::back,
                         )
                     }
-                    entry<Screen.History> { HistoryScreen(history, all, material, ::back) }
+                    entry<Screen.History> { HistoryScreen(history, all, ::back) }
                     entry<Screen.Settings> { SettingsScreen(settings, app.settings::update, ::back) }
                 },
             )

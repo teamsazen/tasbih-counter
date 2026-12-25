@@ -18,9 +18,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import app.khafi.data.Material
+import app.khafi.ui.theme.Khafi
 import app.khafi.ui.theme.Palette
-import app.khafi.ui.theme.bead
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -56,13 +55,12 @@ private val loopPoints: List<Offset> = run {
  */
 @Composable
 fun HangingLoop(
-    material: Material,
-    palette: Palette,
     lean: () -> Float,
     modifier: Modifier = Modifier,
     ghost: Boolean = false,
 ) {
-    val beads = rememberBeads(material)
+    val palette = Khafi.colors
+    val beads = rememberBeads()
     Canvas(modifier) {
         val unit = size.height * LOOP_HALF
         val middle = Offset(size.width / 2, size.height * LOOP_MIDDLE)
@@ -89,15 +87,15 @@ fun HangingLoop(
             points.forEach { drawCircle(palette.ink, diameter * 0.44f, it, alpha = 0.32f, style = Stroke(1.5.dp.toPx())) }
             drawCircle(palette.ink, diameter * 0.6f, knot, alpha = 0.32f, style = Stroke(1.5.dp.toPx()))
         } else {
-            tassel(knot, unit, angle, palette, material)
-            points.forEachIndexed { index, point -> bead(beads, index, point, diameter, palette, material.bead) }
-            bead(beads, 2, knot, diameter * 1.42f, palette, material.bead)
+            tassel(knot, unit, angle, palette)
+            points.forEachIndexed { index, point -> bead(beads, index, point, diameter, palette) }
+            bead(beads, 2, knot, diameter * 1.42f, palette)
             collar(knot + Offset(0f, diameter * 0.76f), diameter * 0.8f, diameter * 0.24f)
         }
     }
 }
 
-private fun DrawScope.tassel(knot: Offset, unit: Float, angle: Float, palette: Palette, material: Material) {
+private fun DrawScope.tassel(knot: Offset, unit: Float, angle: Float, palette: Palette) {
     val start = knot + Offset(0f, unit * 0.12f)
     val threads = 13
     for (i in 0 until threads) {
@@ -105,7 +103,7 @@ private fun DrawScope.tassel(knot: Offset, unit: Float, angle: Float, palette: P
         val length = unit * (0.36f - 0.05f * kotlin.math.abs(spread))
         val a = angle * 1.6f
         val end = start + Offset(spread * unit * 0.2f - sin(a) * length, cos(a) * length)
-        val color = if (i % 3 == 0) palette.ink else material.bead
+        val color = if (i % 3 == 0) palette.ink else palette.bead
         drawLine(color, start + Offset(spread * unit * 0.06f, 0f), end, 2.2.dp.toPx(), StrokeCap.Round, alpha = 0.9f)
     }
 }

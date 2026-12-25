@@ -11,7 +11,6 @@ import kotlinx.serialization.json.Json
 @Immutable
 data class Tasbih(
     val dhikr: Dhikr,
-    val material: Material,
     val builtIn: Boolean = false,
     val total: Int = 0,
     val lastUsed: Long = 0,
@@ -34,7 +33,6 @@ fun Tasbih.toRow(position: Int) = DhikrRow(
     name = name,
     phases = Json.encodeToString(dhikr.phases),
     lap = dhikr.lap,
-    material = material.ordinal,
     builtIn = builtIn,
     position = position,
     archived = archived,
@@ -44,7 +42,6 @@ fun Tasbih.toRow(position: Int) = DhikrRow(
 
 fun DhikrRow.toTasbih() = Tasbih(
     dhikr = Dhikr(id, name, Json.decodeFromString<List<Phase>>(phases), lap),
-    material = Material.of(material),
     builtIn = builtIn,
     total = total,
     lastUsed = lastUsed,
