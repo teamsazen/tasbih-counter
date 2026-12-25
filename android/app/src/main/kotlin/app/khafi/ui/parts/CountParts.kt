@@ -27,6 +27,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import app.khafi.core.Signal
@@ -83,8 +84,10 @@ fun CountNumber(tasbih: Tasbih, style: TextStyle, color: Color, anchor: Anchor, 
             if (abs(goal - spring.value) > 4) spring.aim(goal.toFloat(), 45f, 1f) else spring.aim(goal.toFloat(), 600f, 0.8f)
         }
         LaunchedEffect(Unit) { spring.run() }
+        // Already huge, so it ignores the system font scale and always fits.
+        val fixed = style.copy(fontSize = style.fontSize / LocalDensity.current.fontScale)
         val places = maxOf(2, "${maxOf(shown.target ?: 0, shown.count)}".length)
-        Odometer({ spring.value }, shown.count, style, color, anchor = anchor, places = places)
+        Odometer({ spring.value }, shown.count, fixed, color, anchor = anchor, places = places)
     }
 }
 
