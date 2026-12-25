@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// Today's count and the way to the settings.
+/// Today's count, which opens the history, and the way to the settings.
 struct TopBar: View {
     let today: Int
 
     @Environment(\.palette) private var palette
+    @State private var isShowingHistory = false
     @State private var isShowingSettings = false
 
     var body: some View {
-        HStack {
+        HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(today, format: .number)
                     .font(.headline)
@@ -20,16 +21,24 @@ struct TopBar: View {
             }
             .accessibilityElement(children: .combine)
             Spacer()
-            Button("Settings", systemImage: "gearshape", action: showSettings)
-                .labelStyle(.iconOnly)
-                .buttonStyle(.glass)
-                .buttonBorderShape(.circle)
-                .controlSize(.large)
-                .font(.headline)
-                .sheet(isPresented: $isShowingSettings, content: SettingsView.init)
+            Group {
+                Button("History", systemImage: "chart.bar.fill", action: showHistory)
+                    .sheet(isPresented: $isShowingHistory, content: HistoryView.init)
+                Button("Settings", systemImage: "gearshape", action: showSettings)
+                    .sheet(isPresented: $isShowingSettings, content: SettingsView.init)
+            }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.glass)
+            .buttonBorderShape(.circle)
+            .controlSize(.large)
+            .font(.headline)
         }
         .padding(.horizontal, Style.margin)
         .padding(.vertical, 8)
+    }
+
+    private func showHistory() {
+        isShowingHistory = true
     }
 
     private func showSettings() {
