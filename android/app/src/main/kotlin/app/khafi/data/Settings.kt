@@ -24,7 +24,7 @@ enum class Strength(val label: String, val scale: Float) {
 
 @Immutable
 data class Settings(
-    val beads: Material = Material.Jade,
+    val beads: Material = Material.Onyx,
     val theme: ThemeMode = ThemeMode.System,
     val vibration: Boolean = true,
     val strength: Strength = Strength.Medium,

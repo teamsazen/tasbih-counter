@@ -45,7 +45,7 @@ fun beadPalette(material: Material, dark: Boolean): Palette {
         Palette(
             material = material,
             dark = true,
-            bead = bead,
+            bead = if (material == Material.Onyx) Color(0xFFEDEDF0) else bead,
             ground = deep,
             surface = lerp(deep, lift, 0.16f),
             ink = glow,

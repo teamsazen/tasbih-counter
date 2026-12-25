@@ -52,7 +52,7 @@ fun Root(app: KhafiApp) {
     if (all.isEmpty()) return
 
     val dark = settings.theme.isDark()
-    LaunchedEffect(Unit) { (listOf(settings.beads) + Material.entries).forEach { BeadPainter.load(it) } }
+    LaunchedEffect(dark) { (listOf(settings.beads) + Material.entries).forEach { BeadPainter.load(it, dark) } }
 
     CompositionLocalProvider(LocalHaptics provides app.haptics) {
         KhafiTheme(settings.beads, dark) {

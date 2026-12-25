@@ -32,20 +32,26 @@ class BeadSet(val beads: List<ImageBitmap>, val shadow: ImageBitmap) {
 object BeadPainter {
     private const val SIZE = 200
     private const val VARIANTS = 5
-    private val cache = ConcurrentHashMap<Material, BeadSet>()
+    private val cache = ConcurrentHashMap<Pair<Material, Boolean>, BeadSet>()
 
-    fun cached(material: Material): BeadSet? = cache[material]
+    /** Only onyx changes with the theme: black beads by day, white ones in the dark. */
+    private fun key(material: Material, dark: Boolean) = material to (dark && material == Material.Onyx)
 
-    suspend fun load(material: Material): BeadSet = cache[material] ?: withContext(Dispatchers.Default) {
-        cache.getOrPut(material) { BeadSet(List(VARIANTS) { bead(material, it) }, shadow()) }
+    fun cached(material: Material, dark: Boolean): BeadSet? = cache[key(material, dark)]
+
+    suspend fun load(material: Material, dark: Boolean): BeadSet = cached(material, dark) ?: withContext(Dispatchers.Default) {
+        val key = key(material, dark)
+        cache.getOrPut(key) {
+            val stone = if (key.second) whiteOnyx else stones.getValue(material)
+            BeadSet(List(VARIANTS) { bead(stone, material, it) }, shadow())
+        }
     }
 
-    private fun bead(material: Material, variant: Int): ImageBitmap {
-        val stone = stones.getValue(material)
+    private fun bead(stone: Stone, material: Material, variant: Int): ImageBitmap {
         val pixels = IntArray(SIZE * SIZE)
         val radius = SIZE / 2f - 1.5f
         val center = (SIZE - 1) / 2f
-        val seed = material.ordinal * 31f + variant * 9.7f
+        val seed = 155f + material.ordinal * 31f + variant * 9.7f
         for (y in 0 until SIZE) for (x in 0 until SIZE) {
             val nx = (x - center) / radius
             val ny = (y - center) / radius
@@ -141,10 +147,7 @@ object BeadPainter {
             val pore = fbm(x * 11f + s, y * 2.2f, z * 11f)
             mix(mix(rgb(0x7E5126), rgb(0xD3A663), ring), rgb(0x55330F), smooth(0.62f, 0.78f, pore) * 0.5f)
         },
-        Material.Onyx to Stone(0f, rgb(0), 130f, 1f) { x, y, z, s ->
-            val line = y * 0.92f + x * 0.38f + (fbm(x + s, y, z) - 0.5f) * 0.35f + ((s * 3.1f) % 1f - 0.5f) * 0.9f
-            mix(rgb(0x17171C), rgb(0xD9D2C6), smooth(0.05f, 0.02f, abs(line)) * 0.85f)
-        },
+        Material.Onyx to onyx(rgb(0x17171C), rgb(0xD9D2C6), shine = 1f),
         Material.Rose to Stone(0.5f, rgb(0xFFD9E2), 80f, 0.85f) { x, y, z, s ->
             mix(rgb(0xD0708B), rgb(0xF7C6D2), fbm(x * 1.6f + s, y * 1.6f, z * 1.6f).pow(1.2f))
         },
@@ -155,6 +158,14 @@ object BeadPainter {
             mix(mix(blue, rgb(0xB9C6EE), calcite * 0.5f), rgb(0xE9C35B), gold)
         },
     )
+
+    private val whiteOnyx = onyx(rgb(0xEDEDF0), rgb(0x26262C), shine = 0.5f)
+
+    /** One vein across a plain stone. */
+    private fun onyx(stone: FloatArray, vein: FloatArray, shine: Float) = Stone(0f, rgb(0), 130f, shine) { x, y, z, s ->
+        val line = y * 0.92f + x * 0.38f + (fbm(x + s, y, z) - 0.5f) * 0.35f + ((s * 3.1f) % 1f - 0.5f) * 0.9f
+        mix(stone, vein, smooth(0.05f, 0.02f, abs(line)) * 0.85f)
+    }
 
     private fun rgb(hex: Int) = floatArrayOf((hex shr 16 and 255) / 255f, (hex shr 8 and 255) / 255f, (hex and 255) / 255f)
 
@@ -190,6 +201,7 @@ object BeadPainter {
 
 @Composable
 fun rememberBeads(material: Material = Khafi.colors.material): BeadSet? {
-    val beads by produceState(BeadPainter.cached(material), material) { value = BeadPainter.load(material) }
+    val dark = Khafi.colors.dark
+    val beads by produceState(BeadPainter.cached(material, dark), material, dark) { value = BeadPainter.load(material, dark) }
     return beads
 }
