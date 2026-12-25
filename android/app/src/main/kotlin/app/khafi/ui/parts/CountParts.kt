@@ -135,11 +135,11 @@ fun CountControls(state: CountState, canUndo: Boolean, onPocket: () -> Unit, mod
     }
 }
 
-/** One bar per phrase, so you can see which of the three you are on. */
+/** One bar per phrase, so you can see which of the three you are on. A free count has none. */
 @Composable
 fun PhaseBars(tasbih: Tasbih, modifier: Modifier = Modifier) {
     val phases = tasbih.dhikr.phases
-    if (phases.size < 2) return
+    if (tasbih.dhikr.round == null) return
     val colors = Khafi.colors
     val fill = remember { SpringValue(0f, 300f, 0.9f) }
     val done = tasbih.position.phase + tasbih.position.progress

@@ -71,7 +71,7 @@ fun RingCounter(tasbih: Tasbih, state: CountState, onBack: () -> Unit, onPocket:
                 Words(tasbih.name, type.heading.copy(textAlign = TextAlign.Center), Modifier.weight(1f).padding(horizontal = 12.dp), maxLines = 1)
                 Spacer(Modifier.width(52.dp))
             }
-            PhaseBars(tasbih, Modifier.padding(top = 24.dp, start = 40.dp, end = 40.dp))
+            if (tasbih.dhikr.phases.size > 1) PhaseBars(tasbih, Modifier.padding(top = 24.dp, start = 40.dp, end = 40.dp))
             Spacer(Modifier.weight(0.7f))
             Moving(position.phase) { index ->
                 val phrase = tasbih.dhikr.phases[index]
