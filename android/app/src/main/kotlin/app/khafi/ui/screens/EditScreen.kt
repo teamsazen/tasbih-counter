@@ -25,6 +25,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -193,8 +195,11 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 @Composable
 private fun BeadPicker(selected: Material, onSelect: (Material) -> Unit) {
     val colors = Khafi.colors
+    val scroll = rememberScrollState()
+    val step = with(LocalDensity.current) { 80.dp.toPx() }
+    LaunchedEffect(selected) { scroll.animateScrollTo(((selected.ordinal - 1.8f) * step).toInt().coerceAtLeast(0), Springs.smooth()) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.horizontalScroll(scroll).padding(horizontal = 20.dp), Arrangement.spacedBy(4.dp)) {
             Material.entries.forEach { material ->
                 val on = material == selected
                 val beads = rememberBeads(material)
