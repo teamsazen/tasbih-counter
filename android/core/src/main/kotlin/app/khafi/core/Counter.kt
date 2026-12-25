@@ -3,6 +3,9 @@ package app.khafi.core
 /** What the hand should feel after a count. */
 enum class Signal { Tick, Set, Complete }
 
+/** The places in a round that signal: 33, 66 and 100 in a round of a hundred. */
+enum class Stop { First, Second, Last }
+
 /** Where a running total sits inside a dhikr. */
 data class Position(
     val phase: Int,
@@ -64,5 +67,24 @@ object Counter {
         }
         val nearEnd = round - inRound <= QUIET_BEFORE_END
         return if (inRound % dhikr.lap == 0 && !nearEnd) Signal.Set else Signal.Tick
+    }
+
+    /**
+     * Which stop the count that brought the total to [total] is, or null between stops.
+     * A round of 33 or 66 ends on the stop of that number, any other round on the last one.
+     * Longer counts go through the three stops again and again.
+     */
+    fun stop(dhikr: Dhikr, total: Int): Stop? {
+        val inRound = dhikr.round?.let { (total - 1) % it + 1 } ?: total
+        val nth = when (signal(dhikr, total)) {
+            Signal.Tick -> return null
+            Signal.Complete -> return when (inRound) {
+                dhikr.lap -> Stop.First
+                dhikr.lap * 2 -> Stop.Second
+                else -> Stop.Last
+            }
+            Signal.Set -> if (dhikr.phases.size > 1) position(dhikr, total).phase else inRound / dhikr.lap
+        }
+        return Stop.entries[(nth - 1) % Stop.entries.size]
     }
 }

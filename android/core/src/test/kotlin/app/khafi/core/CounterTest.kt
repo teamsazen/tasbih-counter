@@ -70,6 +70,38 @@ class CounterTest {
         assertEquals(7, Counter.position(one, 7).rounds)
     }
 
+    private fun stops(dhikr: Dhikr, upTo: Int) =
+        (1..upTo).mapNotNull { total -> Counter.stop(dhikr, total)?.let { total to it } }.toMap()
+
+    @Test fun `a hundred stops at 33, 66 and 100, every round`() {
+        val expected = mapOf(
+            33 to Stop.First, 66 to Stop.Second, 100 to Stop.Last,
+            133 to Stop.First, 166 to Stop.Second, 200 to Stop.Last,
+        )
+        assertEquals(expected, stops(fatimah, 200))
+        assertEquals(expected, stops(hundred, 200))
+    }
+
+    @Test fun `a round of 33 or 66 ends on its own number`() {
+        assertEquals(mapOf(33 to Stop.First, 66 to Stop.First), stops(Dhikr(7, "x", listOf(phase(33))), 66))
+        assertEquals(mapOf(33 to Stop.First, 66 to Stop.Second), stops(Dhikr(8, "x", listOf(phase(66))), 66))
+    }
+
+    @Test fun `any other round ends on the last stop`() {
+        assertEquals(mapOf(33 to Stop.First, 40 to Stop.Last), stops(Dhikr(9, "x", listOf(phase(40))), 40))
+    }
+
+    @Test fun `free count goes through the stops again`() {
+        assertEquals(
+            mapOf(33 to Stop.First, 66 to Stop.Second, 99 to Stop.Last, 132 to Stop.First),
+            stops(free, 140),
+        )
+    }
+
+    @Test fun `every signal has a stop`() {
+        listOf(fatimah, hundred, free).forEach { assertEquals(signals(it, 450).keys, stops(it, 450).keys) }
+    }
+
     @Test fun `positions add back up to the total`() {
         (0..450).forEach { total ->
             val p = Counter.position(fatimah, total)
