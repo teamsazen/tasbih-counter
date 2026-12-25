@@ -4,6 +4,8 @@ A tasbih you don't have to look at. Your thumb counts, and vibration tells you w
 
 *Khafi* means hidden or quiet, as in dhikr khafi, remembrance said silently.
 
+**[Download for Android](https://github.com/teamsazen/khafi/releases/latest)**
+
 ## What you feel
 
 | Moment | Signal |
@@ -37,3 +39,7 @@ cd android
 Comes next, in `ios/`.
 
 Fonts are under the Open Font License, see `licenses/`.
+
+## Releases
+
+Every push to `main` that touches `android/` is tested, built, signed, tagged and published on the releases page. The last number goes up by itself. For a bigger step, change `khafi.version` in `android/gradle.properties`.
