@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -41,6 +42,7 @@ fun RingDial(tasbih: Tasbih, state: CountState, modifier: Modifier = Modifier) {
     val lap = tasbih.dhikr.lap
     val sweep = remember { SpringValue(0f, 260f, 0.78f) }
     val squeeze = remember { SpringValue(0f, 480f, 0.42f) }
+    val scope = rememberCoroutineScope()
     val bloom = remember { Animatable(1f) }
     val ripples = remember { mutableStateListOf<Ripple>() }
 
@@ -61,12 +63,15 @@ fun RingDial(tasbih: Tasbih, state: CountState, modifier: Modifier = Modifier) {
         val ripple = Ripple(state.lastSignal != Signal.Tick)
         if (ripples.size > 5) ripples.removeAt(0)
         ripples += ripple
-        if (state.lastSignal == Signal.Complete) launch {
+        if (state.lastSignal == Signal.Complete) scope.launch {
             bloom.snapTo(0f)
             bloom.animateTo(1f, tween(1500, easing = FastOutSlowInEasing))
         }
-        ripple.t.animateTo(1f, tween(if (ripple.strong) 900 else 520, easing = FastOutSlowInEasing))
-        ripples -= ripple
+        // Not tied to this beat, or the next tap would freeze it halfway.
+        scope.launch {
+            ripple.t.animateTo(1f, tween(if (ripple.strong) 900 else 520, easing = FastOutSlowInEasing))
+            ripples -= ripple
+        }
     }
 
     Canvas(modifier.fillMaxWidth().aspectRatio(1f)) {

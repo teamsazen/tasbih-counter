@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -51,6 +52,7 @@ import app.khafi.ui.parts.Words
 import app.khafi.ui.theme.Khafi
 import app.khafi.ui.travels
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * The counter as a cord of beads. Tap anywhere, or put a thumb down and pull
@@ -62,6 +64,7 @@ fun StrandCounter(tasbih: Tasbih, state: CountState, onBack: () -> Unit, onPocke
     val type = Khafi.type
     val motion = rememberStrandMotion(tasbih.total)
     val haptics = LocalHaptics.current
+    val scope = rememberCoroutineScope()
     val flood = remember { Animatable(1f) }
     val position = tasbih.position
 
@@ -75,8 +78,11 @@ fun StrandCounter(tasbih: Tasbih, state: CountState, onBack: () -> Unit, onPocke
         motion.nudge(if (state.beats % 2 == 0) 0.7f else -0.7f)
         if (state.lastSignal != Signal.Tick) {
             motion.nudge(if (state.lastSignal == Signal.Complete) 3f else 1.6f)
-            flood.snapTo(0f)
-            flood.animateTo(1f, tween(if (state.lastSignal == Signal.Complete) 1300 else 750))
+            val length = if (state.lastSignal == Signal.Complete) 1300 else 750
+            scope.launch {
+                flood.snapTo(0f)
+                flood.animateTo(1f, tween(length))
+            }
         }
     }
 
