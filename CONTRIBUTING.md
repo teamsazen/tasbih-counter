@@ -26,7 +26,8 @@ Not sure? [Open an issue](https://github.com/teamsazen/tasbih-counter/issues) fi
 ## Rules for a pull request
 
 1. `cd android && ./gradlew test :app:lintRelease` passes. Counting rules live in
-   `core`; a change there needs a test.
+   `core`; a change there needs a test. GitHub runs the
+   same checks on your pull request.
 2. You used the change on a **real phone**, in **light and dark**. Vibration
    cannot be judged on an emulator.
 3. Counts, history and settings still there after an update. Keep the application
