@@ -6,7 +6,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import app.khafi.core.Stop
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,6 +30,8 @@ data class Settings(
     val theme: ThemeMode = ThemeMode.System,
     val vibration: Boolean = true,
     val strength: Strength = Strength.Medium,
+    /** Stops that feel like any other count. */
+    val quietAt: Set<Stop> = emptySet(),
     val sound: Boolean = false,
     val volumeKeys: Boolean = true,
     val pocketTouch: Boolean = true,
@@ -53,6 +57,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
                 prefs[THEME] = new.theme.ordinal
                 prefs[VIBRATION] = new.vibration
                 prefs[STRENGTH] = new.strength.ordinal
+                prefs[QUIET_AT] = new.quietAt.map { it.name }.toSet()
                 prefs[SOUND] = new.sound
                 prefs[VOLUME] = new.volumeKeys
                 prefs[POCKET_TOUCH] = new.pocketTouch
@@ -71,6 +76,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
             theme = ThemeMode.entries.getOrElse(this[THEME] ?: -1) { base.theme },
             vibration = this[VIBRATION] ?: base.vibration,
             strength = Strength.entries.getOrElse(this[STRENGTH] ?: -1) { base.strength },
+            quietAt = Stop.entries.filter { it.name in this[QUIET_AT].orEmpty() }.toSet(),
             sound = this[SOUND] ?: base.sound,
             volumeKeys = this[VOLUME] ?: base.volumeKeys,
             pocketTouch = this[POCKET_TOUCH] ?: base.pocketTouch,
@@ -86,6 +92,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
         val THEME = intPreferencesKey("theme")
         val VIBRATION = booleanPreferencesKey("vibration")
         val STRENGTH = intPreferencesKey("strength")
+        val QUIET_AT = stringSetPreferencesKey("quiet_at")
         val SOUND = booleanPreferencesKey("sound")
         val VOLUME = booleanPreferencesKey("volume_keys")
         val POCKET_TOUCH = booleanPreferencesKey("pocket_touch")

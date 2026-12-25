@@ -115,6 +115,7 @@ class CountAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         val app = context.khafi
         app.store.awaitLoaded()
+        app.hand.awaitReady()
         app.hand.count(parameters[id] ?: return, fromBackground = true)
         CountWidget().updateAll(context)
     }
