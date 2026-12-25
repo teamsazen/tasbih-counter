@@ -21,9 +21,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -33,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.khafi.BuildConfig
@@ -62,11 +65,14 @@ import app.khafi.ui.theme.Khafi
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
+private const val CHANGELOG = "https://github.com/teamsazen/tasbih-counter/blob/main/CHANGELOG.md"
+
 @Composable
 fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val app = context.khafi
     val haptics = LocalHaptics.current
+    val links = LocalUriHandler.current
     val colors = Khafi.colors
     val type = Khafi.type
     var clearing by remember { mutableStateOf(false) }
@@ -162,6 +168,18 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
                     }
                 } else {
                     MainButton("Clear history", Modifier.fillMaxWidth(), fill = colors.ground, ink = colors.ink) { clearing = true }
+                }
+            }
+            Card {
+                Row(
+                    Modifier.fillMaxWidth().pressable(label = "Open the changelog on GitHub", sink = 0.98f) {
+                        // A phone without a browser has nothing to open it with.
+                        runCatching { links.openUri(CHANGELOG) }
+                    },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Words("What's new", type.heading, Modifier.weight(1f))
+                    Icon(Icons.Out, null, Modifier.size(24.dp), colors.mute)
                 }
             }
             Words("Tasbih Counter ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", type.label, Modifier.padding(4.dp), color = colors.mute)

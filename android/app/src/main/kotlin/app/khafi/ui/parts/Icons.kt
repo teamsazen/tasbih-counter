@@ -22,6 +22,7 @@ object Icons {
     val Check = icon("check", "M5 12.5 L10 17.5 L19 7")
     val Edit = icon("edit", "M5 19 L6 15 L16 5 L19 8 L9 18 Z")
     val Close = icon("close", "M6 6 L18 18", "M18 6 L6 18")
+    val Out = icon("out", "M8 16 L16.5 7.5", "M9.5 7 H17 V14.5")
     val Play = icon("play", "M8 5.5 L18 12 L8 18.5 Z")
 
     private fun icon(name: String, vararg paths: String): ImageVector =
