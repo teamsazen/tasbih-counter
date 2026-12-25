@@ -11,19 +11,22 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Group {
-                    DesignSection(design: $store.settings.design)
                     LookSection(settings: $store.settings)
                     VibrationSection(settings: $store.settings)
                     Section {
                         Toggle("Bead sound", isOn: $store.settings.sound)
                         Toggle("Keep screen on", isOn: $store.settings.keepAwake)
                     }
+                    ReminderSection(settings: $store.settings)
+                    ActionButtonSection()
+                    HistorySection()
+                    AboutSection()
                 }
                 .listRowBackground(palette.surface)
             }
             .scrollContentBackground(.hidden)
             .background(palette.ground)
-            .animation(Style.smooth, value: store.settings.vibration)
+            .animation(Style.smooth, value: [store.settings.vibration, store.settings.reminder])
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

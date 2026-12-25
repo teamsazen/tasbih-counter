@@ -13,6 +13,7 @@ struct VibrationSection: View {
                     ForEach(Strength.allCases) { Text($0.label) }
                 }
                 .pickerStyle(.segmented)
+                SignalList()
                 Toggle("Vibrate at 33", isOn: $settings[vibratesAt: .first])
                 Toggle("Vibrate at 66", isOn: $settings[vibratesAt: .second])
                 Toggle("Vibrate at 100", isOn: $settings[vibratesAt: .last])
