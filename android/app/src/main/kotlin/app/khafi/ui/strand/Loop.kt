@@ -1,27 +1,23 @@
 package app.khafi.ui.strand
 
-import android.content.Context
-import android.hardware.Sensor
-import android.hardware.SensorEvent
-import android.hardware.SensorEventListener
-import android.hardware.SensorManager
+import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.khafi.ui.theme.Khafi
 import app.khafi.ui.theme.Palette
 import kotlin.math.PI
-import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.pow
@@ -108,26 +104,13 @@ private fun DrawScope.tassel(knot: Offset, unit: Float, angle: Float, palette: P
     }
 }
 
-/** Degrees the phone is tipped sideways, so a loop can keep hanging straight down. */
+/** Degrees of a slow, barely there sway, as if in still air. */
 @Composable
-fun rememberTilt(): State<Float> {
-    val context = LocalContext.current
-    val tilt = remember { mutableFloatStateOf(0f) }
-    LifecycleResumeEffect(Unit) {
-        val sensors = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
-        val gravity = sensors.getDefaultSensor(Sensor.TYPE_GRAVITY)
-        val listener = object : SensorEventListener {
-            override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
-            override fun onSensorChanged(event: SensorEvent) {
-                val (x, y) = event.values
-                // Lying flat, sideways gravity is mostly noise, so it counts for less.
-                val upright = (hypot(x, y) / SensorManager.GRAVITY_EARTH).coerceIn(0f, 1f)
-                val target = (atan2(x, y.coerceAtLeast(0.5f)) * 180f / PI.toFloat()).coerceIn(-20f, 20f) * upright
-                tilt.floatValue += (target - tilt.floatValue) * 0.14f
-            }
-        }
-        if (gravity != null) sensors.registerListener(listener, gravity, SensorManager.SENSOR_DELAY_GAME)
-        onPauseOrDispose { sensors.unregisterListener(listener) }
-    }
-    return tilt
-}
+fun rememberSway(): State<Float> = rememberInfiniteTransition(label = "sway").animateFloat(
+    initialValue = -SWAY,
+    targetValue = SWAY,
+    animationSpec = infiniteRepeatable(tween(2600, easing = EaseInOutSine), RepeatMode.Reverse),
+    label = "sway",
+)
+
+private const val SWAY = 1.1f

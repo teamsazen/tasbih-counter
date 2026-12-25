@@ -56,7 +56,7 @@ fun StrandHome(
     val haptics = LocalHaptics.current
     val start = remember { tasbihs.indices.maxByOrNull { tasbihs[it].lastUsed }?.takeIf { tasbihs[it].lastUsed > 0 } ?: 0 }
     val pager = rememberPagerState(start) { tasbihs.size + 1 }
-    val tilt by rememberTilt()
+    val sway by rememberSway()
     val swing = remember { SpringValue(0f, stiffness = 55f, damping = 0.16f) }
 
     LaunchedEffect(Unit) { swing.run() }
@@ -65,7 +65,7 @@ fun StrandHome(
         // Moving the rail throws the beads the other way.
         var last = pager.currentPage + pager.currentPageOffsetFraction
         snapshotFlow { pager.currentPage + pager.currentPageOffsetFraction }.collect {
-            swing.kick((it - last) * 130f)
+            swing.kick((it - last) * 40f)
             last = it
         }
     }
@@ -77,7 +77,7 @@ fun StrandHome(
             val offset = { (pager.currentPage - page) + pager.currentPageOffsetFraction }
             Box(Modifier.fillMaxSize()) {
                 HangingLoop(
-                    lean = { (swing.value - tilt).coerceIn(-42f, 42f) },
+                    lean = { (swing.value + sway).coerceIn(-12f, 12f) },
                     ghost = tasbih == null,
                     modifier = Modifier
                         .fillMaxSize()
@@ -85,7 +85,7 @@ fun StrandHome(
                             detectTapGestures(
                                 onTap = {
                                     haptics.touch(Touch.Land)
-                                    swing.kick(if (it.x < size.width / 2) -70f else 70f)
+                                    swing.kick(if (it.x < size.width / 2) -22f else 22f)
                                 },
                                 onLongPress = { tasbih?.let { t -> haptics.touch(Touch.Confirm); onEdit(t) } },
                             )
