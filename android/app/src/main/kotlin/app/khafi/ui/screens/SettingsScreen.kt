@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.khafi.BuildConfig
 import app.khafi.core.Signal
+import app.khafi.core.Stop
 import app.khafi.data.Settings
 import app.khafi.data.Strength
 import app.khafi.data.ThemeMode
@@ -106,6 +107,12 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
                             },
                         )
                         SignalTests { app.hand.preview(it) }
+                        Stop.entries.forEach { stop ->
+                            val detail = if (stop == Stop.Last) "Or wherever your round ends" else null
+                            Option("Vibrate at ${stop.count}", detail, stop !in settings.quietAt) { on ->
+                                change { it.copy(quietAt = if (on) it.quietAt - stop else it.quietAt + stop) }
+                            }
+                        }
                         if (saver) Words("Battery Saver is on. Some phones mute vibration while it is.", type.label, color = colors.mute)
                     }
                 }
@@ -161,6 +168,13 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
         }
     }
 }
+
+private val Stop.count: Int
+    get() = when (this) {
+        Stop.First -> 33
+        Stop.Second -> 66
+        Stop.Last -> 100
+    }
 
 @Composable
 private fun Option(title: String, detail: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
