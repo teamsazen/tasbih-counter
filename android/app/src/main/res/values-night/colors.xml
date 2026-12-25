@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ground">#131316</color>
+    <color name="cord">#DEDFE2</color>
+    <color name="bead_light">#FFFFFF</color>
+    <color name="bead_mid">#EDEDF0</color>
+    <color name="bead_deep">#B4B4BA</color>
+    <color name="bead_edge">#77777E</color>
+</resources>
