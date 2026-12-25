@@ -2,7 +2,8 @@
   <p><a href="https://github.com/teamsazen/tasbih-counter/releases/latest"><img src=".github/readme/icon.png" alt="Tasbih Counter app icon: a loop of white prayer beads on black" width="112" height="112"></a></p>
   <h1>Tasbih Counter</h1>
   <p>A tasbih you don't have to look at.<br>Your thumb counts, and vibration tells you where you are.</p>
-  <p><a href="https://github.com/teamsazen/tasbih-counter/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-111113?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK" height="44"></a></p>
+  <p><a href="https://github.com/teamsazen/tasbih-counter/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-111113?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK" height="44"></a>
+  <a href="https://tasbihcounter.teamsazen.com"><img src="https://img.shields.io/badge/Open%20the%20web%20counter-E5E6E8?style=for-the-badge" alt="Open the web counter" height="44"></a></p>
   <p>
     <a href="https://github.com/teamsazen/tasbih-counter/releases/latest"><img src="https://img.shields.io/github/v/release/teamsazen/tasbih-counter?label=release&color=111113" alt="Latest release"></a>
     <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0 and up">
@@ -75,7 +76,11 @@ and open it on your phone. Android may ask you to allow installs from your
 browser. Newer versions install over the old one and keep your counts.
 
 **iPhone.** It is not in the App Store yet. With a Mac and Xcode you can
-[build it](#iphone) and put it on your own iPhone.
+[build it](#iphone) and put it on your own iPhone. Or open the web counter in
+Safari and tap Share, then Add to Home Screen.
+
+**Any browser.** [tasbihcounter.teamsazen.com](https://tasbihcounter.teamsazen.com)
+is the same counter with nothing to install, and it works offline after the first visit.
 
 What changed in each version is in the [changelog](CHANGELOG.md).
 
@@ -128,12 +133,24 @@ ios/
 └── TasbihWidget/     Home Screen and Lock Screen widget
 ```
 
+### Website
+
+Needs Node 22.18 or newer. It is made with Astro and plain TypeScript.
+
+```sh
+cd website
+npm install
+npm run dev
+npm test
+```
+
 ## Privacy
 
 Nothing you count is sent anywhere by the app. On Android it goes online for one
 thing: once a day it asks GitHub for the number of the newest version, and you can
 turn that off in Settings. The iPhone app never goes online.
-Your counts stay on your phone, and your phone's own backup may keep a copy.
+Your counts stay on your phone, and your phone's own backup may keep a copy. On the website they stay in your browser. The full text is in the
+[privacy policy](https://tasbihcounter.teamsazen.com/privacy).
 
 ## Credits
 
