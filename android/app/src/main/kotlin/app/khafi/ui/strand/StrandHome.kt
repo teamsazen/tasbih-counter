@@ -24,6 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.khafi.data.Material
@@ -125,6 +127,9 @@ fun StrandHome(
                                 // Words trail the beads a little.
                                 translationX = -offset() * size.width * 0.25f
                                 alpha = 1f - (offset().absoluteValue * 1.6f).coerceIn(0f, 1f)
+                            }
+                            .semantics(mergeDescendants = true) {
+                                if (tasbih != null) onLongClick("Edit") { onEdit(tasbih); true }
                             },
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
