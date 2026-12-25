@@ -46,7 +46,6 @@ import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.motion.Springs
 import app.khafi.ui.motion.pressable
 import app.khafi.ui.parts.Card
-import app.khafi.ui.parts.DesignPicker
 import app.khafi.ui.parts.IconButton
 import app.khafi.ui.parts.Icons
 import app.khafi.ui.parts.MainButton
@@ -62,7 +61,7 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun SettingsScreen(settings: Settings, dark: Boolean, change: ((Settings) -> Settings) -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val app = context.khafi
     val haptics = LocalHaptics.current
@@ -82,7 +81,7 @@ fun SettingsScreen(settings: Settings, dark: Boolean, change: ((Settings) -> Set
             Arrangement.spacedBy(12.dp),
         ) {
             Card {
-                DesignPicker(settings.design, dark, { design -> change { it.copy(design = design) } })
+                Words("Theme", type.heading)
                 Segments(ThemeMode.entries, settings.theme, { it.label }, { mode -> change { it.copy(theme = mode) } })
             }
 

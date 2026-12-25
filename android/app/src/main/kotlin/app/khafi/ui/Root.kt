@@ -66,9 +66,6 @@ fun Root(app: KhafiApp) {
             } else {
                 BarIcons(dark)
                 WelcomeScreen(
-                    settings.design,
-                    dark,
-                    onDesign = { design -> app.settings.update { it.copy(design = design) } },
                     onPlay = app.hand::preview,
                     onDone = { app.settings.update { it.copy(onboarded = true) } },
                 )
@@ -161,7 +158,7 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                         )
                     }
                     entry<Screen.History> { HistoryScreen(history, all, material, ::back) }
-                    entry<Screen.Settings> { SettingsScreen(settings, dark, app.settings::update, ::back) }
+                    entry<Screen.Settings> { SettingsScreen(settings, app.settings::update, ::back) }
                 },
             )
         }
