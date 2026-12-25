@@ -25,16 +25,12 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import app.khafi.KhafiApp
-import app.khafi.data.Design
 import app.khafi.data.Material
 import app.khafi.data.Settings
 import app.khafi.data.Tasbih
 import app.khafi.data.onDay
-import app.khafi.data.stats
 import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.motion.Springs
-import app.khafi.ui.ring.RingCounter
-import app.khafi.ui.ring.RingHome
 import app.khafi.ui.screens.EditScreen
 import app.khafi.ui.screens.HistoryScreen
 import app.khafi.ui.screens.PocketScreen
@@ -105,35 +101,20 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                 entryProvider = entryProvider {
                     entry<Screen.Home> {
                         val today = LocalDate.now().toEpochDay()
-                        if (settings.design == Design.Strand) {
-                            StrandHome(
-                                shown, dark, history.onDay(today),
-                                onOpen = { open(Screen.Count(it.id)) },
-                                onEdit = { open(Screen.Edit(it.id)) },
-                                onNew = { open(Screen.Edit()) },
-                                onHistory = { open(Screen.History) },
-                                onSettings = { open(Screen.Settings) },
-                            )
-                        } else {
-                            RingHome(
-                                shown, history.onDay(today), remember(history) { history.stats(today).streak },
-                                onOpen = { open(Screen.Count(it.id)) },
-                                onEdit = { open(Screen.Edit(it.id)) },
-                                onNew = { open(Screen.Edit()) },
-                                onHistory = { open(Screen.History) },
-                                onSettings = { open(Screen.Settings) },
-                            )
-                        }
+                        StrandHome(
+                            shown, dark, history.onDay(today),
+                            onOpen = { open(Screen.Count(it.id)) },
+                            onEdit = { open(Screen.Edit(it.id)) },
+                            onNew = { open(Screen.Edit()) },
+                            onHistory = { open(Screen.History) },
+                            onSettings = { open(Screen.Settings) },
+                        )
                     }
                     entry<Screen.Count> { key ->
                         val tasbih = all.firstOrNull { it.id == key.id } ?: return@entry
                         val state = rememberCountState(key.id, settings)
                         KhafiTheme(settings.design, tasbih.material, dark) {
-                            if (settings.design == Design.Strand) {
-                                StrandCounter(tasbih, state, onBack = ::back, onPocket = { open(Screen.Pocket(key.id)) })
-                            } else {
-                                RingCounter(tasbih, state, onBack = ::back, onPocket = { open(Screen.Pocket(key.id)) })
-                            }
+                            StrandCounter(tasbih, state, onBack = ::back, onPocket = { open(Screen.Pocket(key.id)) })
                         }
                     }
                     entry<Screen.Pocket> { key ->

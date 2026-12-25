@@ -25,10 +25,6 @@ data class Tasbih(
     /** Started, and not resting on a finished round. */
     val inProgress get() = total > 0 && !position.complete
 
-    /** Progress through the whole round, across phrases. */
-    val roundProgress: Float
-        get() = dhikr.round?.let { position.inRound / it.toFloat() } ?: ((total % dhikr.lap) / dhikr.lap.toFloat())
-
     val targetLabel: String
         get() = dhikr.phases.map { it.target }.let { if (it.first() == null) "Free" else it.joinToString(" · ") }
 }

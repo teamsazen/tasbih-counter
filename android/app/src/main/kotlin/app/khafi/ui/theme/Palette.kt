@@ -63,18 +63,6 @@ fun ringPalette(dark: Boolean) = if (dark) {
     )
 }
 
-/** Soft tints that tell dhikr apart in Ring. */
-fun Material.tint(dark: Boolean): Color = when (this) {
-    Material.Jade -> if (dark) Color(0xFF1E4B3C) else Color(0xFFDCEFE2)
-    Material.Amber -> if (dark) Color(0xFF4A3A1B) else Color(0xFFFBEBC8)
-    Material.Carnelian -> if (dark) Color(0xFF4C2B26) else Color(0xFFFADFD6)
-    Material.Turquoise -> if (dark) Color(0xFF15484C) else Color(0xFFD3EEEE)
-    Material.Olive -> if (dark) Color(0xFF41392A) else Color(0xFFEEE6D4)
-    Material.Onyx -> if (dark) Color(0xFF2B3436) else Color(0xFFE4E7E8)
-    Material.Rose -> if (dark) Color(0xFF4A2C38) else Color(0xFFFBE1E8)
-    Material.Lapis -> if (dark) Color(0xFF25355F) else Color(0xFFDDE5FA)
-}
-
 /** Strand has no palette of its own. The whole screen takes the colour of the beads. */
 fun strandPalette(material: Material, dark: Boolean): Palette {
     val bead = material.bead
