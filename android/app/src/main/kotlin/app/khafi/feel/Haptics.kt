@@ -73,6 +73,21 @@ class Haptics(context: Context) {
         play(effect, Channel.Touch)
     }
 
+    /** Beads running back through the fingers, slower and softer towards the end. */
+    fun rewind() {
+        if (!enabled) return
+        if (Build.VERSION.SDK_INT >= 31 && vibrator.areAllPrimitivesSupported(PRIMITIVE_TICK, PRIMITIVE_CLICK)) {
+            val composition = VibrationEffect.startComposition()
+            for (i in 0 until 9) {
+                composition.addPrimitive(PRIMITIVE_TICK, (0.9f - i * 0.07f) * strength.scale, 22 + i * i)
+            }
+            composition.addPrimitive(PRIMITIVE_CLICK, 0.6f * strength.scale, 90)
+            play(composition.compose(), Channel.Touch)
+        } else {
+            play(pulses(List(12) { 12L to if (it % 2 == 0) 110 else 0 }), Channel.Touch)
+        }
+    }
+
     fun stop() = vibrator.cancel()
 
     private fun tick(): VibrationEffect = compose(PRIMITIVE_CLICK to 0.7f)
@@ -134,10 +149,17 @@ class Haptics(context: Context) {
     /** Counting must still be felt when the phone's own touch feedback is off. */
     private enum class Channel { Touch, Count, Background }
 
-    private companion object {
+    companion object {
+        /** The shape of a signal as milliseconds and strength, for drawing it. */
+        fun shape(signal: Signal): List<Pair<Long, Int>> = when (signal) {
+            Signal.Tick -> listOf(14L to 150)
+            Signal.Set -> SET
+            Signal.Complete -> COMPLETE
+        }
+
         /** Milliseconds to strength. Each pulse swells and falls instead of buzzing flat. */
-        val SET = listOf(20L to 120, 70L to 225, 25L to 90, 95L to 0, 20L to 120, 70L to 225, 25L to 90)
-        val COMPLETE = listOf(
+        private val SET = listOf(20L to 120, 70L to 225, 25L to 90, 95L to 0, 20L to 120, 70L to 225, 25L to 90)
+        private val COMPLETE = listOf(
             45L to 110, 190L to 255, 55L to 100, 130L to 0,
             45L to 110, 190L to 255, 55L to 100, 130L to 0,
             45L to 110, 290L to 255, 70L to 130, 70L to 60,
