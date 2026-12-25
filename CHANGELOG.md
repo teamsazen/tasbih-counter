@@ -3,6 +3,15 @@
 What changed in Tasbih Counter, newest first. The app opens this page from
 **Settings → What's new**.
 
+## 1.2.0
+
+- A swipe feels smoother: the bead moves exactly as far as your finger, without
+  trembling, and does not stop for a moment when you let go
+- When there is a newer version, the app tells you as it opens. Your browser
+  downloads it, and your counts stay
+- For that, the app now asks GitHub once a day for the newest version number. It
+  sends nothing about you or your counts, and you can turn it off in Settings
+
 ## 1.1.0
 
 - The app now opens ready to count, on the dhikr you used last

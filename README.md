@@ -130,8 +130,9 @@ ios/
 
 ## Privacy
 
-The app never goes online, and on Android it has no internet permission, so nothing
-you count is sent anywhere by it. "What's new" opens in your browser.
+Nothing you count is sent anywhere by the app. On Android it goes online for one
+thing: once a day it asks GitHub for the number of the newest version, and you can
+turn that off in Settings. The iPhone app never goes online.
 Your counts stay on your phone, and your phone's own backup may keep a copy.
 
 ## Credits
