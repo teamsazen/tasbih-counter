@@ -39,16 +39,26 @@ final class CordMotion {
         clock.start()
     }
 
-    /// Moves the beads with the finger. `onStep` counts or takes back, and says if it could.
-    func drag(_ beads: Double, onStep: (Int) -> Bool) {
-        if let step = flow.drag(beads) {
-            if onStep(step) { flow.accept(step) } else { flow.refuse() }
-        }
-        value = flow.value
+    func grab() {
+        flow.grab()
     }
 
-    func release() {
-        flow.release()
+    /// Moves the bead with the finger. Returns 1 or -1 when it slips past the thumb,
+    /// and 0 when there is none to take back.
+    func drag(_ beads: Double) -> Int? {
+        let step = flow.drag(beads)
+        value = flow.value
+        return step
+    }
+
+    func release(velocity: Double) -> Int? {
+        let step = flow.release(velocity: velocity)
+        clock.start()
+        return step
+    }
+
+    func cancel() {
+        flow.cancel()
         clock.start()
     }
 
