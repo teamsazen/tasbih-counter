@@ -12,11 +12,13 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionParametersOf
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
@@ -48,6 +50,8 @@ import app.khafi.ui.theme.strandPalette
 
 /** Counts the last used dhikr from the home screen, in the colour of its beads. */
 class CountWidget : GlanceAppWidget() {
+    override val sizeMode = SizeMode.Exact
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val store = context.khafi.store
         store.awaitLoaded()
@@ -70,15 +74,15 @@ class CountWidget : GlanceAppWidget() {
                 .appWidgetBackground()
                 .cornerRadius(24.dp)
                 .background(ColorProvider(light.ground, dark.ground))
-                .padding(16.dp),
+                .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(
                 GlanceModifier.defaultWeight().clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
             ) {
-                Text("${tasbih.position.count}", style = TextStyle(ink, 40.sp, FontWeight.Bold), maxLines = 1)
+                Text("${tasbih.position.count}", style = TextStyle(ink, 34.sp, FontWeight.Bold), maxLines = 1)
                 Text(tasbih.phase.latin, style = TextStyle(ink, 14.sp, FontWeight.Medium), maxLines = 1)
-                Text(tasbih.status(), style = TextStyle(mute, 12.sp), maxLines = 1)
+                if (LocalSize.current.height >= 104.dp) Text(tasbih.status(), style = TextStyle(mute, 12.sp), maxLines = 1)
             }
             Spacer(GlanceModifier.size(8.dp))
             Box(
