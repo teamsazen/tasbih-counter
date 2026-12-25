@@ -14,9 +14,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** The two looks of the app. */
-enum class Design { Ring, Strand }
-
 enum class ThemeMode(val label: String) { System("Auto"), Light("Light"), Dark("Dark") }
 
 enum class Strength(val label: String, val scale: Float) {
@@ -27,7 +24,6 @@ enum class Strength(val label: String, val scale: Float) {
 
 @Immutable
 data class Settings(
-    val design: Design = Design.Strand,
     val theme: ThemeMode = ThemeMode.System,
     val vibration: Boolean = true,
     val strength: Strength = Strength.Medium,
@@ -52,7 +48,6 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
         scope.launch {
             context.dataStore.edit { prefs ->
                 val new = block(prefs.toSettings())
-                prefs[DESIGN] = new.design.ordinal
                 prefs[THEME] = new.theme.ordinal
                 prefs[VIBRATION] = new.vibration
                 prefs[STRENGTH] = new.strength.ordinal
@@ -70,7 +65,6 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
     private fun Preferences.toSettings(): Settings {
         val base = Settings()
         return Settings(
-            design = Design.entries.getOrElse(this[DESIGN] ?: -1) { base.design },
             theme = ThemeMode.entries.getOrElse(this[THEME] ?: -1) { base.theme },
             vibration = this[VIBRATION] ?: base.vibration,
             strength = Strength.entries.getOrElse(this[STRENGTH] ?: -1) { base.strength },
@@ -85,7 +79,6 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
     }
 
     private companion object {
-        val DESIGN = intPreferencesKey("design")
         val THEME = intPreferencesKey("theme")
         val VIBRATION = booleanPreferencesKey("vibration")
         val STRENGTH = intPreferencesKey("strength")

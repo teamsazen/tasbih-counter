@@ -10,7 +10,6 @@ data class Palette(
     val dark: Boolean,
     val ground: Color,
     val surface: Color,
-    val raised: Color,
     val ink: Color,
     val mute: Color,
     val line: Color,
@@ -25,7 +24,6 @@ fun lerp(a: Palette, b: Palette, t: Float) = Palette(
     dark = if (t < 0.5f) a.dark else b.dark,
     ground = lerp(a.ground, b.ground, t),
     surface = lerp(a.surface, b.surface, t),
-    raised = lerp(a.raised, b.raised, t),
     ink = lerp(a.ink, b.ink, t),
     mute = lerp(a.mute, b.mute, t),
     line = lerp(a.line, b.line, t),
@@ -34,37 +32,8 @@ fun lerp(a: Palette, b: Palette, t: Float) = Palette(
     accentInk = lerp(a.accentInk, b.accentInk, t),
 )
 
-/** Ring keeps the evergreen and brass from the original idea. */
-fun ringPalette(dark: Boolean) = if (dark) {
-    Palette(
-        dark = true,
-        ground = Color(0xFF0F2A27),
-        surface = Color(0xFF173A35),
-        raised = Color(0xFF1F4842),
-        ink = Color(0xFFEEF4EF),
-        mute = Color(0xFFA9C2B9),
-        line = Color(0xFF2E564E),
-        accent = Color(0xFFD9B25C),
-        onAccent = Color(0xFF0F2A27),
-        accentInk = Color(0xFFE3C27A),
-    )
-} else {
-    Palette(
-        dark = false,
-        ground = Color(0xFFF1F5F1),
-        surface = Color(0xFFFFFFFF),
-        raised = Color(0xFFFFFFFF),
-        ink = Color(0xFF0F2A27),
-        mute = Color(0xFF55706A),
-        line = Color(0xFFD9E4DD),
-        accent = Color(0xFFD9B25C),
-        onAccent = Color(0xFF0F2A27),
-        accentInk = Color(0xFF7A5A12),
-    )
-}
-
-/** Strand has no palette of its own. The whole screen takes the colour of the beads. */
-fun strandPalette(material: Material, dark: Boolean): Palette {
+/** There is no fixed palette. The whole screen takes the colour of the beads. */
+fun beadPalette(material: Material, dark: Boolean): Palette {
     val bead = material.bead
     val field: Color
     val deep: Color
@@ -86,7 +55,6 @@ fun strandPalette(material: Material, dark: Boolean): Palette {
             dark = true,
             ground = deep,
             surface = lerp(deep, lift, 0.16f),
-            raised = lerp(deep, lift, 0.28f),
             ink = glow,
             mute = lerp(glow, deep, 0.32f),
             line = lerp(deep, field, 0.18f),
@@ -99,7 +67,6 @@ fun strandPalette(material: Material, dark: Boolean): Palette {
             dark = false,
             ground = field,
             surface = lerp(field, Color.White, 0.42f),
-            raised = lerp(field, Color.White, 0.7f),
             ink = deep,
             mute = lerp(deep, field, 0.28f),
             line = lerp(field, deep, 0.14f),

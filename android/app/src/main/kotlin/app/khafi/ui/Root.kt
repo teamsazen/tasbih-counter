@@ -56,7 +56,7 @@ fun Root(app: KhafiApp) {
     LaunchedEffect(Unit) { Material.entries.forEach { BeadPainter.load(it) } }
 
     CompositionLocalProvider(LocalHaptics provides app.haptics) {
-        KhafiTheme(settings.design, material, dark) {
+        KhafiTheme(material, dark) {
             if (settings.onboarded) {
                 Screens(app, settings, all, material, dark)
             } else {
@@ -113,7 +113,7 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                     entry<Screen.Count> { key ->
                         val tasbih = all.firstOrNull { it.id == key.id } ?: return@entry
                         val state = rememberCountState(key.id, settings)
-                        KhafiTheme(settings.design, tasbih.material, dark) {
+                        KhafiTheme(tasbih.material, dark) {
                             StrandCounter(tasbih, state, onBack = ::back, onPocket = { open(Screen.Pocket(key.id)) })
                         }
                     }
@@ -124,7 +124,6 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                     entry<Screen.Edit> { key ->
                         EditScreen(
                             editing = remember { key.id?.let(app.store::find) },
-                            design = settings.design,
                             dark = dark,
                             nextId = app.store::nextId,
                             onSave = {

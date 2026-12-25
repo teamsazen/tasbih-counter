@@ -101,7 +101,7 @@ fun MainButton(
         modifier
             .pressable(enabled = enabled, touch = Touch.Select, onClick = onClick)
             .heightIn(min = 60.dp)
-            .clip(Khafi.look.control)
+            .clip(Khafi.control)
             .background(fill.copy(alpha = fade))
             .padding(horizontal = 28.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.Center,
@@ -161,13 +161,13 @@ fun <T> Segments(options: List<T>, selected: T, label: (T) -> String, onSelect: 
         modifier
             .fillMaxWidth()
             .height(52.dp)
-            .clip(Khafi.look.control)
+            .clip(Khafi.control)
             .background(colors.ground)
             .padding(4.dp),
     ) {
         val width = maxWidth / options.size
         val at by animateDpAsState(width * options.indexOf(selected).coerceAtLeast(0), Springs.quick(), label = "segment")
-        Box(Modifier.offset { IntOffset(at.roundToPx(), 0) }.width(width).fillMaxHeight().clip(Khafi.look.control).background(colors.accent))
+        Box(Modifier.offset { IntOffset(at.roundToPx(), 0) }.width(width).fillMaxHeight().clip(Khafi.control).background(colors.accent))
         Row {
             options.forEach { option ->
                 val on = option == selected
@@ -199,7 +199,7 @@ fun Modifier.fadeTop(state: ScrollState) = graphicsLayer { compositingStrategy =
 @Composable
 fun Card(modifier: Modifier = Modifier, fill: Color = Khafi.colors.surface, content: @Composable () -> Unit) {
     Column(
-        modifier.fillMaxWidth().clip(Khafi.look.card).background(fill).padding(20.dp),
+        modifier.fillMaxWidth().clip(Khafi.card).background(fill).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) { content() }
 }

@@ -45,7 +45,7 @@ fun Wheel(values: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier
         }
     }
     Box(modifier.height(Row * 3), contentAlignment = Alignment.Center) {
-        Box(Modifier.fillMaxWidth().height(Row).clip(Khafi.look.control).background(colors.ground))
+        Box(Modifier.fillMaxWidth().height(Row).clip(Khafi.control).background(colors.ground))
         LazyColumn(
             state = state,
             contentPadding = PaddingValues(vertical = Row),

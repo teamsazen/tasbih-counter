@@ -26,7 +26,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import app.khafi.data.Design
 import app.khafi.data.Material
 import app.khafi.data.Tasbih
 import app.khafi.feel.Touch
@@ -37,9 +36,9 @@ import app.khafi.ui.parts.Icons
 import app.khafi.ui.parts.MainButton
 import app.khafi.ui.parts.Words
 import app.khafi.ui.theme.Khafi
-import app.khafi.ui.theme.ProvideLook
+import app.khafi.ui.theme.ProvidePalette
 import app.khafi.ui.theme.lerp
-import app.khafi.ui.theme.strandPalette
+import app.khafi.ui.theme.beadPalette
 import app.khafi.ui.travels
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -61,7 +60,7 @@ fun StrandHome(
     val start = remember { tasbihs.indices.maxByOrNull { tasbihs[it].lastUsed }?.takeIf { tasbihs[it].lastUsed > 0 } ?: 0 }
     val pager = rememberPagerState(start) { tasbihs.size + 1 }
     val palettes = remember(tasbihs.map { it.material }, dark) {
-        tasbihs.map { strandPalette(it.material, dark) } + strandPalette(Material.Onyx, dark)
+        tasbihs.map { beadPalette(it.material, dark) } + beadPalette(Material.Onyx, dark)
     }
     val palette = run {
         val at = (pager.currentPage + pager.currentPageOffsetFraction).coerceIn(0f, palettes.lastIndex.toFloat())
@@ -82,7 +81,7 @@ fun StrandHome(
         }
     }
 
-    ProvideLook(Design.Strand, palette) {
+    ProvidePalette(palette) {
         val type = Khafi.type
         Box(Modifier.fillMaxSize().drawBehind { drawRect(palette.ground) }) {
             HorizontalPager(pager, Modifier.fillMaxSize(), beyondViewportPageCount = 1) { page ->

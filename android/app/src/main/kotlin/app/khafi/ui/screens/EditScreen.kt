@@ -48,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.khafi.core.Dhikr
 import app.khafi.core.Phase
-import app.khafi.data.Design
 import app.khafi.data.Material
 import app.khafi.data.Phrases
 import app.khafi.data.Tasbih
@@ -73,11 +72,10 @@ private enum class Goal(val label: String, val count: Int?) { A("33", 33), B("99
 
 private const val MAX_TARGET = 10_000
 
-/** Makes or changes a dhikr. The whole screen previews the chosen beads in Strand. */
+/** Makes or changes a dhikr. The whole screen previews the chosen beads. */
 @Composable
 fun EditScreen(
     editing: Tasbih?,
-    design: Design,
     dark: Boolean,
     nextId: () -> Long,
     onSave: (Tasbih) -> Unit,
@@ -103,7 +101,7 @@ fun EditScreen(
     val target = if (goal == Goal.Own) ownField.text.toString().toIntOrNull() else goal.count
     val valid = manyPhrases || ((arabic.isNotBlank() || latin.isNotBlank()) && (goal == Goal.Free || (target ?: 0) in 1..MAX_TARGET))
 
-    KhafiTheme(design, material, dark) {
+    KhafiTheme(material, dark) {
         val type = Khafi.type
         val colors = Khafi.colors
         val scroll = rememberScrollState()
@@ -130,7 +128,7 @@ fun EditScreen(
                                         }
                                         .semantics { selected = on }
                                         .heightIn(min = 48.dp)
-                                        .clip(Khafi.look.control)
+                                        .clip(Khafi.control)
                                         .background(if (on) colors.accent else colors.surface)
                                         .padding(horizontal = 20.dp, vertical = 14.dp),
                                 ) { Words(phrase.latin, type.label, color = if (on) colors.onAccent else colors.ink, maxLines = 1) }
@@ -144,7 +142,7 @@ fun EditScreen(
                     }
                     Section("Count") {
                         Column(Modifier.padding(horizontal = 24.dp), Arrangement.spacedBy(12.dp)) {
-                            Box(Modifier.clip(Khafi.look.control).background(colors.surface)) {
+                            Box(Modifier.clip(Khafi.control).background(colors.surface)) {
                                 Segments(Goal.entries, goal, { it.label }, { goal = it })
                             }
                             AnimatedVisibility(goal == Goal.Own) { OwnTarget(ownField) }
@@ -263,7 +261,7 @@ private fun Field(
         keyboardOptions = keyboard,
         decorator = { field ->
             Box(
-                Modifier.clip(Khafi.look.card).background(colors.surface).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 14.dp),
+                Modifier.clip(Khafi.card).background(colors.surface).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 14.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (state.text.isEmpty()) Words(placeholder, Khafi.type.body.copy(textAlign = style.textAlign), Modifier.fillMaxWidth(), color = colors.mute)

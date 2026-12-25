@@ -42,7 +42,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.khafi.data.Design
 import app.khafi.data.History
 import app.khafi.data.Material
 import app.khafi.data.Tasbih
@@ -128,7 +127,7 @@ fun HistoryScreen(history: History, all: List<Tasbih>, material: Material, onBac
 
 @Composable
 private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
-    Column(modifier.clip(Khafi.look.card).background(Khafi.colors.surface).padding(20.dp)) {
+    Column(modifier.clip(Khafi.card).background(Khafi.colors.surface).padding(20.dp)) {
         Words(value, Khafi.type.title, maxLines = 1)
         Words(label, Khafi.type.label, color = Khafi.colors.mute)
     }
@@ -136,13 +135,12 @@ private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
 
 /**
  * Five weeks of days. Slide a finger across and each day clicks as it is passed.
- * Strand threads them as beads that grow with the count, Ring fills circles.
+ * Each week is a cord, and its beads grow with the count.
  */
 @Composable
 private fun DayGrid(history: History, today: Long, selected: Long, material: Material, onSelect: (Long) -> Unit) {
     val haptics = LocalHaptics.current
     val colors = Khafi.colors
-    val strand = Khafi.look.design == Design.Strand
     val beads = rememberBeads(material)
     val locale = LocalConfiguration.current.locales[0]
     val weekStart = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
@@ -198,26 +196,24 @@ private fun DayGrid(history: History, today: Long, selected: Long, material: Mat
         fun sag(x: Float) = sin(x / size.width * PI.toFloat()) * 7.dp.toPx() * enter.value
         for (week in 0 until WEEKS) {
             val base = line * (week + 0.42f)
-            if (strand) {
-                val cord = Path().apply {
-                    moveTo(0f, base)
-                    for (i in 1..28) (size.width * i / 28).let { lineTo(it, base + sag(it)) }
-                }
-                drawPath(cord, colors.ink, 0.4f, Stroke(2.dp.toPx()))
+            val cord = Path().apply {
+                moveTo(0f, base)
+                for (i in 1..28) (size.width * i / 28).let { lineTo(it, base + sag(it)) }
             }
+            drawPath(cord, colors.ink, 0.4f, Stroke(2.dp.toPx()))
             for (weekday in 0..6) {
                 val day = first + week * 7 + weekday
                 if (day > today) continue
                 val x = cell * (weekday + 0.5f)
-                val at = Offset(x, base + if (strand) sag(x) else 0f)
+                val at = Offset(x, base + sag(x))
                 val n = history.onDay(day)
                 val late = ((enter.value * 1.7f) - (week * 7 + weekday) / 35f * 0.7f).coerceIn(0f, 1.15f)
                 val full = sqrt(n / most.toFloat()).coerceAtMost(1f)
                 val reach = 19.dp.toPx()
-                when {
-                    n == 0 -> drawCircle(if (strand) colors.ink else colors.line, (if (strand) 4.dp else 5.dp).toPx() * late, at, alpha = if (strand) 0.55f else 1f)
-                    strand -> bead(beads, day.toInt(), at, (18.dp.toPx() + 18.dp.toPx() * full) * late, colors, material.bead)
-                    else -> drawCircle(colors.accent, (7.dp.toPx() + 11.dp.toPx() * full) * late, at, alpha = 0.35f + 0.65f * full)
+                if (n == 0) {
+                    drawCircle(colors.ink, 4.dp.toPx() * late, at, alpha = 0.55f)
+                } else {
+                    bead(beads, day.toInt(), at, (18.dp.toPx() + 18.dp.toPx() * full) * late, colors, material.bead)
                 }
                 if (day == selected) drawCircle(colors.ink, reach + 2.dp.toPx(), at, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
             }

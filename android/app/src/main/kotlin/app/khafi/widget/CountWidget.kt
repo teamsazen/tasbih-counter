@@ -46,7 +46,7 @@ import app.khafi.R
 import app.khafi.data.Tasbih
 import app.khafi.khafi
 import app.khafi.ui.strand.status
-import app.khafi.ui.theme.strandPalette
+import app.khafi.ui.theme.beadPalette
 
 /** Counts the last used dhikr from the home screen, in the colour of its beads. */
 class CountWidget : GlanceAppWidget() {
@@ -64,8 +64,8 @@ class CountWidget : GlanceAppWidget() {
 
     @Composable
     private fun Content(context: Context, tasbih: Tasbih) {
-        val light = strandPalette(tasbih.material, dark = false)
-        val dark = strandPalette(tasbih.material, dark = true)
+        val light = beadPalette(tasbih.material, dark = false)
+        val dark = beadPalette(tasbih.material, dark = true)
         val ink = ColorProvider(light.ink, dark.ink)
         val mute = ColorProvider(light.mute, dark.mute)
         Row(
