@@ -56,10 +56,11 @@ jobs:
           BUILD: ${{ steps.version.outputs.build }}
           LAST: ${{ steps.version.outputs.last }}
         run: |
-          apk="Khafi-$NAME($BUILD).apk"
+          # GitHub strips brackets from file names, so they only go in the label.
+          apk="Khafi-$NAME-$BUILD.apk"
           cp android/app/build/outputs/apk/release/app-release.apk "$apk"
           bash .github/release-notes.sh "$apk" > notes.md
-          gh release create "v$NAME" "$apk#$apk" --target "$GITHUB_SHA" --title "Khafi $NAME ($BUILD)" --notes-file notes.md
+          gh release create "v$NAME" "$apk#Khafi-$NAME($BUILD).apk" --target "$GITHUB_SHA" --title "Khafi $NAME ($BUILD)" --notes-file notes.md
 
       - name: Remove the signing key
         if: always()
