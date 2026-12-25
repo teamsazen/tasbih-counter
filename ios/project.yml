@@ -1,0 +1,79 @@
+name: TasbihCounter
+options:
+  bundleIdPrefix: com.sazen
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+packages:
+  TasbihCore:
+    path: TasbihCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TasbihCounter:
+    type: application
+    platform: iOS
+    sources:
+      - path: TasbihCounter
+      # Sounds and the Arabic font are shared with the Android app.
+      - path: ../android/app/src/main/res/raw/bead.wav
+        buildPhase: resources
+      - path: ../android/app/src/main/res/raw/set_done.wav
+        buildPhase: resources
+      - path: ../android/app/src/main/res/raw/complete.wav
+        buildPhase: resources
+      - path: ../android/app/src/main/res/font/reem_kufi.ttf
+        buildPhase: resources
+    dependencies:
+      - package: TasbihCore
+    info:
+      path: TasbihCounter/Info.plist
+      properties:
+        CFBundleDisplayName: Tasbih Counter
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        # Lets the beads move at 120 frames a second on ProMotion iPhones.
+        CADisableMinimumFrameDurationOnPhone: true
+        UIAppFonts: [reem_kufi.ttf]
+        UILaunchScreen:
+          UIColorName: LaunchGround
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sazen.tasbihcounter
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  TasbihCounterUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TasbihCounterUITests]
+    dependencies:
+      - target: TasbihCounter
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sazen.tasbihcounter.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  TasbihCounter:
+    build:
+      targets:
+        TasbihCounter: all
+    run:
+      config: Debug
+    test:
+      # The beads are shaded in code, which only a release build does quickly.
+      config: Release
+      targets: [TasbihCounterUITests]
+    archive:
+      config: Release
