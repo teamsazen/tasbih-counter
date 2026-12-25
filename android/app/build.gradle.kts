@@ -24,6 +24,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Swap in a real key before the Play release.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -73,4 +75,6 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines)
     implementation(libs.kotlinx.serialization)
+
+    testImplementation(libs.junit)
 }
