@@ -25,6 +25,7 @@ import java.time.ZonedDateTime
 /** One gentle nudge a day. It only needs to be near the time, so no exact alarm. */
 object Reminders {
     private const val CHANNEL = "daily"
+    private const val WINDOW_MS = 10 * 60_000L
 
     fun schedule(context: Context, settings: Settings) {
         val alarms = context.getSystemService(AlarmManager::class.java)
@@ -34,7 +35,7 @@ object Reminders {
         )
         alarms.cancel(intent)
         if (settings.reminder) {
-            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next(ZonedDateTime.now(), settings.reminderMinute), intent)
+            alarms.setWindow(AlarmManager.RTC_WAKEUP, next(ZonedDateTime.now(), settings.reminderMinute), WINDOW_MS, intent)
         }
     }
 
