@@ -31,7 +31,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.khafi.data.Tasbih
@@ -51,6 +53,7 @@ fun RingHome(
     today: Int,
     streak: Int,
     onOpen: (Tasbih) -> Unit,
+    onEdit: (Tasbih) -> Unit,
     onNew: () -> Unit,
     onHistory: () -> Unit,
     onSettings: () -> Unit,
@@ -58,6 +61,7 @@ fun RingHome(
     val colors = Khafi.colors
     val type = Khafi.type
     val bars = WindowInsets.systemBars.asPaddingValues()
+    val shade = if (colors.dark) Color.Black else colors.ink.copy(alpha = 0.5f)
     val resume = tasbihs.filter { it.lastUsed > 0 }.maxByOrNull { it.lastUsed }
 
     Box(Modifier.fillMaxSize().background(colors.ground)) {
@@ -78,11 +82,11 @@ fun RingHome(
                 }
             }
             if (resume != null) {
-                item(key = "resume", span = { GridItemSpan(2) }) { Resume(resume, Modifier.arrives(1)) { onOpen(resume) } }
+                item(key = "resume", span = { GridItemSpan(2) }) { Resume(resume, Modifier.arrives(1), { onEdit(resume) }) { onOpen(resume) } }
             }
             val rest = tasbihs.filter { it.id != resume?.id }
             itemsIndexed(rest, key = { _, it -> it.id }) { index, tasbih ->
-                Preset(tasbih, Modifier.animateItem().arrives(index + 2)) { onOpen(tasbih) }
+                Preset(tasbih, Modifier.animateItem().arrives(index + 2), { onEdit(tasbih) }) { onOpen(tasbih) }
             }
         }
         Row(
@@ -90,7 +94,7 @@ fun RingHome(
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(bottom = 20.dp)
-                .shadow(20.dp, CircleShape, ambientColor = colors.ink, spotColor = colors.ink.copy(alpha = 0.5f))
+                .shadow(20.dp, CircleShape, ambientColor = shade, spotColor = shade)
                 .clip(CircleShape)
                 .background(colors.raised)
                 .padding(8.dp),
@@ -105,12 +109,12 @@ fun RingHome(
 }
 
 @Composable
-private fun Resume(tasbih: Tasbih, modifier: Modifier, onClick: () -> Unit) {
+private fun Resume(tasbih: Tasbih, modifier: Modifier, onHold: () -> Unit, onClick: () -> Unit) {
     val colors = Khafi.colors
     val type = Khafi.type
     Column(
         modifier
-            .pressable(sink = 0.975f, onClick = onClick)
+            .pressable(sink = 0.975f, holdLabel = "Edit", onHold = onHold, onClick = onClick)
             .fillMaxWidth()
             .clip(Khafi.look.card)
             .background(colors.surface)
@@ -126,17 +130,17 @@ private fun Resume(tasbih: Tasbih, modifier: Modifier, onClick: () -> Unit) {
                 Icon(if (tasbih.position.complete) Icons.Restart else Icons.Play, null, Modifier.size(22.dp), colors.accentInk)
             }
         }
-        Words(tasbih.phase.arabic, type.arabic, Modifier.padding(top = 12.dp).travels("arabic-${tasbih.id}"), maxLines = 1)
+        Words(tasbih.phase.arabic, type.arabic.copy(textAlign = TextAlign.Start), Modifier.padding(top = 12.dp).fillMaxWidth().travels("arabic-${tasbih.id}"), maxLines = 1)
     }
 }
 
 @Composable
-private fun Preset(tasbih: Tasbih, modifier: Modifier, onClick: () -> Unit) {
+private fun Preset(tasbih: Tasbih, modifier: Modifier, onHold: () -> Unit, onClick: () -> Unit) {
     val colors = Khafi.colors
     val type = Khafi.type
     Column(
         modifier
-            .pressable(onClick = onClick)
+            .pressable(holdLabel = "Edit", onHold = onHold, onClick = onClick)
             .fillMaxWidth()
             .height(176.dp)
             .clip(Khafi.look.card)
@@ -145,7 +149,7 @@ private fun Preset(tasbih: Tasbih, modifier: Modifier, onClick: () -> Unit) {
     ) {
         Words(
             tasbih.phase.arabic,
-            type.arabic.copy(fontSize = 24.sp, lineHeight = 42.sp),
+            type.arabic.copy(fontSize = 24.sp, lineHeight = 42.sp, textAlign = TextAlign.Start),
             Modifier.fillMaxWidth().travels("arabic-${tasbih.id}"),
             maxLines = 2,
         )

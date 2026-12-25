@@ -121,6 +121,7 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, materi
                             RingHome(
                                 shown, history.onDay(today), remember(history) { history.stats(today).streak },
                                 onOpen = { open(Screen.Count(it.id)) },
+                                onEdit = { open(Screen.Edit(it.id)) },
                                 onNew = { open(Screen.Edit()) },
                                 onHistory = { open(Screen.History) },
                                 onSettings = { open(Screen.Settings) },
