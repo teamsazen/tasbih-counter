@@ -157,7 +157,7 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
                     MainButton("Clear history", Modifier.fillMaxWidth(), fill = colors.ground, ink = colors.ink) { clearing = true }
                 }
             }
-            Words("Khafi ${BuildConfig.VERSION_NAME}", type.label, Modifier.padding(4.dp), color = colors.mute)
+            Words("Khafi ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", type.label, Modifier.padding(4.dp), color = colors.mute)
         }
     }
 }
