@@ -14,7 +14,7 @@ A tasbih you don't have to look at. Your thumb counts, and vibration tells you w
 
 ## How it looks
 
-A cord of beads you pull with your thumb. Pick from eight kinds of bead, and the whole screen takes their colour.
+A cord of beads you pull with your thumb. Black and white by default: black beads by day, white ones in the dark. Settings has seven more kinds, and the whole app takes their colour.
 
 ## Android
 
