@@ -1,0 +1,3 @@
+# Compiled when the app is installed, so the first swipes are as smooth as later ones.
+HSPLapp/khafi/**->**(**)**
+Lapp/khafi/**;

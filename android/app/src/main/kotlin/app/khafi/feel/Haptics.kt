@@ -16,6 +16,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import app.khafi.core.Signal
 import app.khafi.data.Strength
+import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
 /** Small touches for the interface itself. Counting has its own three signals. */
@@ -31,6 +32,8 @@ class Haptics(context: Context) {
             @Suppress("DEPRECATION")
             context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
         }
+
+    private val player = Executors.newSingleThreadExecutor()
 
     var enabled = true
     var strength = Strength.Medium
@@ -91,7 +94,7 @@ class Haptics(context: Context) {
         }
     }
 
-    fun stop() = vibrator.cancel()
+    fun stop() = player.execute { vibrator.cancel() }
 
     private fun tick(): VibrationEffect = compose(PRIMITIVE_CLICK to 0.7f)
 
@@ -130,7 +133,10 @@ class Haptics(context: Context) {
     private fun amplitude(level: Int): Int =
         if (level == 0) 0 else (level * (0.55f + 0.45f * strength.scale)).roundToInt().coerceIn(1, 255)
 
-    private fun play(effect: VibrationEffect, channel: Channel) {
+    /** Handing a vibration to the system can take a whole frame, so the beads do not wait for it. */
+    private fun play(effect: VibrationEffect, channel: Channel) = player.execute { send(effect, channel) }
+
+    private fun send(effect: VibrationEffect, channel: Channel) {
         if (Build.VERSION.SDK_INT >= 33) {
             val usage = when (channel) {
                 Channel.Touch -> VibrationAttributes.USAGE_TOUCH
