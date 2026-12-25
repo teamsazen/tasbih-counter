@@ -28,6 +28,7 @@ import app.khafi.data.current
 import app.khafi.data.onDay
 import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.motion.Springs
+import app.khafi.ui.parts.UpdateSheet
 import app.khafi.ui.screens.EditScreen
 import app.khafi.ui.screens.HistoryScreen
 import app.khafi.ui.screens.PocketScreen
@@ -95,10 +96,14 @@ private fun Screens(app: KhafiApp, settings: Settings, all: List<Tasbih>, dark: 
         entryProvider = entryProvider {
             entry<Screen.Home> {
                 val tasbih = all.current ?: return@entry
+                val offer by app.updates.offer.collectAsStateWithLifecycle()
                 val today = LocalDate.now().toEpochDay()
+                val state = rememberCountState(tasbih.id, settings)
+                LaunchedEffect(state.beats) { if (state.beats > 0) app.updates.hold() }
+                offer?.let { UpdateSheet(it, onLater = app.updates::later, onUpdate = app.updates::hold) }
                 DrapeScreen(
                     tasbih, shown, history.onDay(today),
-                    state = rememberCountState(tasbih.id, settings),
+                    state = state,
                     onPhrase = { app.store.choose(it) },
                     onChoose = { app.store.choose(it.id) },
                     onEdit = { open(Screen.Edit(tasbih.id)) },

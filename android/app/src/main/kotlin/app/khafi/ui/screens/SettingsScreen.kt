@@ -44,6 +44,7 @@ import app.khafi.core.Stop
 import app.khafi.data.Settings
 import app.khafi.data.Strength
 import app.khafi.data.ThemeMode
+import app.khafi.data.Updates
 import app.khafi.feel.Touch
 import app.khafi.khafi
 import app.khafi.ui.motion.LocalHaptics
@@ -64,8 +65,6 @@ import app.khafi.ui.parts.fadeTop
 import app.khafi.ui.theme.Khafi
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-
-private const val CHANGELOG = "https://github.com/teamsazen/tasbih-counter/blob/main/CHANGELOG.md"
 
 @Composable
 fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit, onBack: () -> Unit) {
@@ -155,7 +154,7 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
             }
 
             Card {
-                Words("No account, and the app never goes online. Only your phone's own backup may keep a copy.", type.body)
+                Words("No account, and your counts never leave your phone. Only its own backup may keep a copy.", type.body)
                 if (clearing) {
                     Words("Clear every day you have counted? This cannot be undone.", type.body, color = colors.mute)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -171,15 +170,11 @@ fun SettingsScreen(settings: Settings, change: ((Settings) -> Settings) -> Unit,
                 }
             }
             Card {
-                Row(
-                    Modifier.fillMaxWidth().pressable(label = "Open the changelog on GitHub", sink = 0.98f) {
-                        // A phone without a browser has nothing to open it with.
-                        runCatching { links.openUri(CHANGELOG) }
-                    },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Words("What's new", type.heading, Modifier.weight(1f))
-                    Icon(Icons.Out, null, Modifier.size(24.dp), colors.mute)
+                val update by app.updates.available.collectAsStateWithLifecycle()
+                update?.let { new -> LinkRow("Update to ${new.version}", "Your browser downloads it") { links.openUri(new.apk) } }
+                LinkRow("What's new", "The changelog on GitHub") { links.openUri(Updates.CHANGELOG) }
+                Option("Check for updates", "Asks GitHub once a day, and sends nothing about you", settings.checkUpdates) { on ->
+                    change { it.copy(checkUpdates = on) }
                 }
             }
             Words("Tasbih Counter ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", type.label, Modifier.padding(4.dp), color = colors.mute)
@@ -193,6 +188,21 @@ private val Stop.count: Int
         Stop.Second -> 66
         Stop.Last -> 100
     }
+
+@Composable
+private fun LinkRow(title: String, detail: String, open: () -> Unit) {
+    Row(
+        // A phone without a browser has nothing to open it with.
+        Modifier.fillMaxWidth().pressable(sink = 0.98f) { runCatching(open) },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Words(title, Khafi.type.heading)
+            Words(detail, Khafi.type.label, color = Khafi.colors.mute)
+        }
+        Icon(Icons.Out, null, Modifier.size(24.dp), Khafi.colors.mute)
+    }
+}
 
 @Composable
 private fun Option(title: String, detail: String?, checked: Boolean, onChange: (Boolean) -> Unit) {

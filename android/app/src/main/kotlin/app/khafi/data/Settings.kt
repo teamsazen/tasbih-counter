@@ -38,6 +38,7 @@ data class Settings(
     val keepAwake: Boolean = true,
     val reminder: Boolean = false,
     val reminderMinute: Int = 21 * 60,
+    val checkUpdates: Boolean = true,
     val onboarded: Boolean = false,
 )
 
@@ -64,6 +65,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
                 prefs[AWAKE] = new.keepAwake
                 prefs[REMINDER] = new.reminder
                 prefs[REMINDER_MINUTE] = new.reminderMinute
+                prefs[CHECK_UPDATES] = new.checkUpdates
                 prefs[ONBOARDED] = new.onboarded
             }
         }
@@ -83,6 +85,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
             keepAwake = this[AWAKE] ?: base.keepAwake,
             reminder = this[REMINDER] ?: base.reminder,
             reminderMinute = this[REMINDER_MINUTE] ?: base.reminderMinute,
+            checkUpdates = this[CHECK_UPDATES] ?: base.checkUpdates,
             onboarded = this[ONBOARDED] ?: base.onboarded,
         )
     }
@@ -99,6 +102,7 @@ class SettingsStore(private val context: Context, private val scope: CoroutineSc
         val AWAKE = booleanPreferencesKey("keep_awake")
         val REMINDER = booleanPreferencesKey("reminder")
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
+        val CHECK_UPDATES = booleanPreferencesKey("check_updates")
         val ONBOARDED = booleanPreferencesKey("onboarded")
     }
 }

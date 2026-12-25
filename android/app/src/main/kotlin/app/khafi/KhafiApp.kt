@@ -11,6 +11,7 @@ import androidx.sqlite.driver.AndroidSQLiteDriver
 import app.khafi.data.KhafiDb
 import app.khafi.data.SettingsStore
 import app.khafi.data.TasbihStore
+import app.khafi.data.Updates
 import app.khafi.feel.Hand
 import app.khafi.feel.Haptics
 import app.khafi.feel.Sounds
@@ -21,6 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class KhafiApp : Application() {
@@ -35,6 +37,7 @@ class KhafiApp : Application() {
 
     val settings by lazy { SettingsStore(this, scope) }
     val store by lazy { TasbihStore(db.dao(), scope) }
+    val updates by lazy { Updates(this) }
     val haptics by lazy { Haptics(this) }
     val sounds by lazy { Sounds(this) }
     val hand by lazy { Hand(store, haptics, sounds, settings, scope) }
@@ -49,6 +52,10 @@ class KhafiApp : Application() {
                 .collect { Reminders.schedule(this@KhafiApp, it) }
         }
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) {
+                scope.launch { if (settings.settings.filterNotNull().first().checkUpdates) updates.look() }
+            }
+
             override fun onStop(owner: LifecycleOwner) {
                 scope.launch { CountWidget().updateAll(this@KhafiApp) }
             }
