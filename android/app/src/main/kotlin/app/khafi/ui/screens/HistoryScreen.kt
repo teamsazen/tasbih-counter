@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -66,7 +67,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
-import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -144,9 +144,9 @@ private fun DayGrid(history: History, today: Long, selected: Long, material: Mat
     val colors = Khafi.colors
     val strand = Khafi.look.design == Design.Strand
     val beads = rememberBeads(material)
-    val locale = Locale.getDefault()
-    val weekStart = remember { WeekFields.of(locale).firstDayOfWeek }
-    val first = remember(today) {
+    val locale = LocalConfiguration.current.locales[0]
+    val weekStart = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
+    val first = remember(today, weekStart) {
         val date = LocalDate.ofEpochDay(today)
         val into = Math.floorMod(date.dayOfWeek.value - weekStart.value, 7)
         today - into - (WEEKS - 1) * 7
