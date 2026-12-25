@@ -6,6 +6,8 @@ struct Tasbih: Codable, Equatable, Identifiable {
     var dhikr: Dhikr
     var total = 0
     var lastUsed: Date?
+    /// Taken off the list. It stays saved, so the history still knows its name.
+    var isRemoved = false
 
     var id: Int { dhikr.id }
     var name: String { dhikr.name }
