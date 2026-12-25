@@ -28,6 +28,9 @@ Not sure? [Open an issue](https://github.com/teamsazen/tasbih-counter/issues) fi
 1. `cd android && ./gradlew test :app:lintRelease` passes. Counting rules live in
    `core`; a change there needs a test. GitHub runs the
    same checks on your pull request.
+1. For the iPhone app, `cd ios/TasbihCore && swift test` passes. The counting and swipe
+   rules are the same on both phones, so change them in both places.
+1. Add a line to `CHANGELOG.md` if people will notice the change.
 2. You used the change on a **real phone**, in **light and dark**. Vibration
    cannot be judged on an emulator.
 3. Counts, history and settings still there after an update. Keep the application

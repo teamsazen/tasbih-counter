@@ -6,24 +6,37 @@
   <p>
     <a href="https://github.com/teamsazen/tasbih-counter/releases/latest"><img src="https://img.shields.io/github/v/release/teamsazen/tasbih-counter?label=release&color=111113" alt="Latest release"></a>
     <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0 and up">
+    <img src="https://img.shields.io/badge/iPhone-iOS%2026%2B-111113?logo=apple&logoColor=white" alt="iPhone, iOS 26 and up">
     <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
+    <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white" alt="Swift and SwiftUI">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
   </p>
   <p>
     <a href="#what-you-feel">What you feel</a> ·
     <a href="#features">Features</a> ·
     <a href="#install">Install</a> ·
+    <a href="CHANGELOG.md">What's new</a> ·
     <a href="#build">Build</a> ·
     <a href="#contributing">Contributing</a>
   </p>
 </div>
 
 <p align="center">
-  <img src=".github/readme/screens/home-light.png" alt="Home: a loop of black beads around Alhamdulillah" width="19%">
-  <img src=".github/readme/screens/counter-light.png" alt="The counter at 24 of 33, beside a cord of black beads" width="19%">
-  <img src=".github/readme/screens/history-light.png" alt="History: today, the last weeks and all time" width="19%">
-  <img src=".github/readme/screens/settings-light.png" alt="Settings: beads, theme and vibration" width="19%">
-  <img src=".github/readme/screens/home-lapis.png" alt="Home with lapis beads, the whole app in blue" width="19%">
+  <b>Android</b><br><br>
+  <img src=".github/readme/screens/android/counter-light.png" alt="Android. The counter at 24 of 33, over a hanging cord of black beads" width="19%">
+  <img src=".github/readme/screens/android/dhikr-light.png" alt="Android. The list of dhikr to choose from" width="19%">
+  <img src=".github/readme/screens/android/history-light.png" alt="Android. History: today, the last weeks and all time" width="19%">
+  <img src=".github/readme/screens/android/settings-light.png" alt="Android. Settings: beads, theme and vibration" width="19%">
+  <img src=".github/readme/screens/android/counter-lapis.png" alt="Android. The counter with lapis beads, the whole app in blue" width="19%">
+</p>
+
+<p align="center">
+  <b>iPhone</b><br><br>
+  <img src=".github/readme/screens/iphone/counter-light.png" alt="iPhone. The counter at 24 of 33, over a hanging cord of black beads" width="19%">
+  <img src=".github/readme/screens/iphone/dhikr-light.png" alt="iPhone. The list of dhikr to choose from" width="19%">
+  <img src=".github/readme/screens/iphone/history-light.png" alt="iPhone. History: today, the last weeks and all time" width="19%">
+  <img src=".github/readme/screens/iphone/settings-light.png" alt="iPhone. Settings: beads, theme and vibration" width="19%">
+  <img src=".github/readme/screens/iphone/counter-lapis.png" alt="iPhone. The counter with lapis beads, the whole app in blue" width="19%">
 </p>
 
 ## What you feel
@@ -38,27 +51,37 @@ like any other. Vibration can be soft, medium or strong.
 
 ## Features
 
-- **Beads you pull with your thumb**, or tap anywhere to count. Pull back to undo
+- **Opens ready to count**, on the dhikr you used last
+- **One swipe, one bead**: it stays under your finger all the way. Swipe left to
+  count, right to take one back. Or just tap anywhere
 - **Pocket mode**: a black screen that counts. One finger counts, two undo, and
   holding leaves
-- **Volume buttons**: up counts, down undoes
+- **Volume buttons** on Android: up counts, down undoes
+- **Action button, Back Tap and Siri** on iPhone count without the screen
 - **Tasbih Fatimah** in 33, 33 and 34, moving to the next phrase by itself
-- **Ready phrases**: tap the words on home to change them. Or add your own, with
+- **Ready phrases**: tap the words to change them. Or add your own, with
   a target of 33, 99, 100, any number, or none
 - **Eight kinds of beads**: black and white, jade, amber, carnelian, turquoise,
   olive wood, rose quartz and lapis. The whole app takes their colour
 - **Light and dark**: black beads by day, white ones in the dark
 - **History**, with the days you counted in a row
-- **Home screen widget**, a daily reminder, and bead sounds if you want them
+- **Home screen widget** that counts, a daily reminder, and bead sounds if you want them
 - **Fully offline**: no account, no ads, no tracking
 
 ## Install
 
-Download the APK from the [latest release](https://github.com/teamsazen/tasbih-counter/releases/latest)
+**Android.** Download the APK from the [latest release](https://github.com/teamsazen/tasbih-counter/releases/latest)
 and open it on your phone. Android may ask you to allow installs from your
 browser. Newer versions install over the old one and keep your counts.
 
+**iPhone.** It is not in the App Store yet. With a Mac and Xcode you can
+[build it](#iphone) and put it on your own iPhone.
+
+What changed in each version is in the [changelog](CHANGELOG.md).
+
 ## Build
+
+### Android
 
 You need JDK 21 and the Android SDK.
 
@@ -75,7 +98,7 @@ android/
 └── app/           The Android app, in app/khafi
     ├── data/      Saved counts, settings and the ready phrases
     ├── feel/      Vibration and sound
-    ├── ui/        Screens and theme, with the beads in ui/strand
+    ├── ui/        Screens and theme, with the beads in ui/drape
     ├── widget/    Home screen widget
     └── remind/    Daily reminder
 ```
@@ -85,11 +108,30 @@ published as a release by GitHub Actions. The last number of the version goes up
 by itself; for a bigger step, change `khafi.version` in
 `android/gradle.properties`.
 
-An iPhone app in Swift is planned.
+### iPhone
+
+You need Xcode 26, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and an Apple
+Developer team that can use App Groups: the app and its widget share the counts
+through one.
+
+```bash
+cd tasbih-counter/ios
+(cd TasbihCore && swift test)                                # counting rules, swipes and streaks
+cp Config/Local.xcconfig.example Config/Local.xcconfig       # put your team ID in it
+xcodegen && open TasbihCounter.xcodeproj
+```
+
+```text
+ios/
+├── TasbihCore/       Counting rules, in plain Swift
+├── TasbihCounter/    The iPhone app, a folder for each feature
+└── TasbihWidget/     Home Screen and Lock Screen widget
+```
 
 ## Privacy
 
-The app has no internet permission, so nothing you count is sent anywhere by it.
+The app never goes online, and on Android it has no internet permission, so nothing
+you count is sent anywhere by it. "What's new" opens in your browser.
 Your counts stay on your phone, and your phone's own backup may keep a copy.
 
 ## Credits
