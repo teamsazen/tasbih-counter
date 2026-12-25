@@ -1,0 +1,20 @@
+{
+  "name": "Tasbih Counter",
+  "short_name": "Tasbih",
+  "description": "A tasbih counter you don't have to look at.",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#d3d4d8",
+  "theme_color": "#d3d4d8",
+  "categories": ["lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tasbih Fatimah", "url": "/tasbih-fatimah" },
+    { "name": "Astaghfirullah", "url": "/astaghfirullah" }
+  ]
+}

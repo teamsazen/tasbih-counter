@@ -1,0 +1,31 @@
+---
+import Text from '../layouts/Text.astro';
+import { repo } from '../data/site.ts';
+---
+<Text title="Privacy: Tasbih Counter" heading="Privacy" path="/privacy" description="Your counts stay on your device. What the Tasbih Counter website and apps store, and the few times they go online.">
+  <p class="lead">Your counts stay on your device. We do not collect them, and there is no account, no advertising and no analytics code in the website or the apps.</p>
+  <p>Effective 25 December 2026. This covers tasbihcounter.teamsazen.com and the Tasbih Counter apps for Android and iPhone.</p>
+
+  <h2>This website</h2>
+  <p>The website saves your counts, your history, the dhikr you add and your settings in your browser’s local storage, so they are there when you come back. It also keeps a copy of its own files, so it works offline. None of this is sent to us. Clearing the browser’s data for this site deletes it. You can also clear the history in settings.</p>
+  <p>The website sets no cookies of its own.</p>
+  <p>It is hosted by Cloudflare. Like any host, Cloudflare handles technical data such as your IP address and browser type to deliver the pages and keep them safe. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+  <p>The download button asks GitHub, through our host, for the newest version, and then sends your browser to GitHub for the file. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> covers that download.</p>
+
+  <h2>The Android app</h2>
+  <p>The app saves your counts, history, dhikr and settings on your phone. If backup is on in Android, your Google account’s backup may keep a copy.</p>
+  <p>It goes online for one thing: once a day, when you open it, it asks GitHub for the number of the newest version. GitHub receives your IP address, as with any web page, and nothing about you or your counts. You can turn this off in Settings, under Check for updates. Version 1.1.0 and older never go online.</p>
+  <p>It asks for permission to show notifications only if you turn on the daily reminder. It also uses vibration, and starts briefly when the phone restarts, to set the reminder again.</p>
+
+  <h2>The iPhone app</h2>
+  <p>The app saves your counts, history, dhikr and settings on your iPhone and never goes online. Your iPhone’s own backup may keep a copy. It asks for permission to show notifications only if you turn on the daily reminder.</p>
+
+  <h2>Links</h2>
+  <p>Links to GitHub, sunnah.com and our other apps open those sites, which have their own policies.</p>
+
+  <h2>Children</h2>
+  <p>The website and apps are suitable for all ages, and do not ask anyone for personal information.</p>
+
+  <h2>Changes and questions</h2>
+  <p>If this policy changes, the new version will be here with a new date. The source code is public, so you can check all of this yourself. For questions, <a href={`${repo}/issues`}>open an issue on GitHub</a>. Issues are public, so please leave out anything private.</p>
+</Text>

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /download
+
+Sitemap: https://tasbihcounter.teamsazen.com/sitemap.xml

@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Counter from '../components/Counter.astro';
+import BeadPicker from '../components/BeadPicker.astro';
+import DhikrList from '../components/DhikrList.astro';
+import Feel from '../components/Feel.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import androidCounter from '../assets/screens/android-counter.png';
+import androidHistory from '../assets/screens/android-history.png';
+import iphoneCounter from '../assets/screens/iphone-lapis.png';
+import iphoneHistory from '../assets/screens/iphone-history.png';
+import { dhikrs } from '../data/dhikr.ts';
+import { questions, repo } from '../data/site.ts';
+
+const description = 'A free online tasbih counter that feels like real prayer beads. Tap or swipe to count SubhanAllah, Alhamdulillah, istighfar and durood. No ads, no account.';
+const free = { '@type': 'Offer', price: 0, priceCurrency: 'USD' };
+const maker = { '@type': 'Organization', name: 'Sazen', url: 'https://teamsazen.com' };
+const data = [
+  { '@type': 'WebApplication', name: 'Tasbih Counter', alternateName: ['Digital Tasbeeh', 'Dhikr Counter', 'Zikr Counter'], url: Astro.site!.href, description, applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: free, author: maker },
+  { '@type': 'MobileApplication', name: 'Tasbih Counter', operatingSystem: 'Android 8.0 and up', applicationCategory: 'LifestyleApplication', downloadUrl: new URL('/download', Astro.site).href, offers: free, author: maker },
+  { '@type': 'FAQPage', mainEntity: questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+];
+const table = [
+  ['Works without a connection', true, true, true],
+  ['Vibration at 33, 66 and 100', 'On Android', true, true],
+  ['Pocket mode', true, true, true],
+  ['Volume buttons count', false, true, false],
+  ['Action button, Back Tap and Siri', false, false, true],
+  ['Widget and daily reminder', false, true, true],
+] as const;
+---
+<Base title="Tasbih Counter Online: Free Digital Tasbeeh for Dhikr" {description} path="/" {data}>
+  <main>
+    <Counter dhikr={dhikrs[0]}>
+      <p slot="aside" class="keys"><span><kbd>Space</kbd> counts</span><span><kbd>Backspace</kbd> takes one back</span><span>Or swipe a bead</span></p>
+      <div class="intro">
+        <h1>A tasbih counter you don’t have to look at</h1>
+        <p>Tap anywhere to count. Swipe back to undo.</p>
+        <p class="actions"><a class="button" href="#apps">Get the app</a></p>
+      </div>
+    </Counter>
+
+    <section class="wrap feel-section">
+      <div>
+        <h2>You feel 33, 66 and 100</h2>
+        <p>One click for each count, two pulses when a set is done, three long ones at the end. Press them.</p>
+      </div>
+      <div class="card">
+        <Feel signal="tick" label="Each count" />
+        <Feel signal="set" label="33 and 66" />
+        <Feel signal="complete" label="100" />
+      </div>
+    </section>
+
+    <section class="bead-section">
+      <div class="wrap">
+        <h2>Eight kinds of beads</h2>
+        <p>Pick one. The whole page takes its colour.</p>
+      </div>
+      <BeadPicker names />
+    </section>
+
+    <section class="wrap" id="apps">
+      <h2>Take it with you</h2>
+      <div class="platforms">
+        <article class="platform">
+          <div>
+            <h3>Android</h3>
+            <p>Count with the volume buttons, from the home screen widget, or with the phone in your pocket.</p>
+            <p class="actions"><a class="button" href="/download">Download the APK</a><a class="button quiet" href={`${repo}/releases/latest`}>See it on GitHub</a></p>
+            <small>Android 8.0 or newer, about 3 MB. Android may ask you to allow installs from your browser. Updates keep your counts.</small>
+          </div>
+          <div class="shots">
+            <Image src={androidCounter} alt="The Android app at 24 of 33, over a cord of black beads" widths={[260, 390, 520, 720]} sizes="(min-width: 1000px) 260px, 44vw" />
+            <Image src={androidHistory} alt="History in the Android app: 59 today, and a calendar of beads" widths={[260, 390, 520, 720]} sizes="(min-width: 1000px) 260px, 44vw" />
+          </div>
+        </article>
+        <article class="platform">
+          <div>
+            <h3>iPhone</h3>
+            <p>Not in the App Store yet. Put this page on your Home Screen, and it opens full screen, even offline.</p>
+            <ol>
+              <li>Open this page in Safari</li>
+              <li>Tap Share, then Add to Home Screen</li>
+              <li>Tap Add</li>
+            </ol>
+            <p class="actions"><button type="button" class="button" data-do="install" hidden>Install this page</button><a class="button quiet" href={`${repo}#iphone`}>Build the iPhone app</a></p>
+            <small>The app itself needs iOS 26, a Mac and Xcode for now. It adds vibration, a widget and Siri.</small>
+          </div>
+          <div class="shots">
+            <Image src={iphoneCounter} alt="The iPhone app with lapis beads, all in blue" widths={[260, 390, 520, 720]} sizes="(min-width: 1000px) 260px, 44vw" />
+            <Image src={iphoneHistory} alt="History in the iPhone app: 57 today, and a calendar of beads" widths={[260, 390, 520, 720]} sizes="(min-width: 1000px) 260px, 44vw" />
+          </div>
+        </article>
+      </div>
+      <div class="table" tabindex="0" role="region" aria-label="What each one can do">
+        <table>
+          <thead><tr><th scope="col">What it can do</th><th scope="col">This page</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead>
+          <tbody>
+            {table.map(([name, ...cells]) => (
+              <tr><th scope="row">{name}</th>{cells.map(cell => <td>{cell === true ? <><Icon name="check" /><span class="hear">Yes</span></> : cell === false ? <span class="none">No</span> : cell}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>What will you count?</h2>
+      <DhikrList />
+    </section>
+
+    <section class="wrap questions">
+      <h2>Questions</h2>
+      <div>
+        {questions.map(([question, answer]) => <details><summary>{question}<Icon name="down" /></summary><p>{answer}</p></details>)}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

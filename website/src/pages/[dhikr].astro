@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Counter from '../components/Counter.astro';
+import DhikrList from '../components/DhikrList.astro';
+import Footer from '../components/Footer.astro';
+import { articles } from '../data/articles.ts';
+import { dhikrs } from '../data/dhikr.ts';
+
+export const getStaticPaths = () => dhikrs.map(dhikr => ({ params: { dhikr: dhikr.id }, props: { dhikr } }));
+const { dhikr } = Astro.props;
+const article = articles[dhikr.id];
+const url = (path: string) => new URL(path, Astro.site).href;
+const data = [
+  { '@type': 'WebApplication', name: article.heading, url: url(`/${dhikr.id}`), description: article.description, applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, isPartOf: { '@type': 'WebSite', name: 'Tasbih Counter', url: Astro.site!.href } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Tasbih Counter', '/'], [dhikr.name, `/${dhikr.id}`]].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(path) })) },
+];
+---
+<Base title={article.title} description={article.description} path={`/${dhikr.id}`} {data}>
+  <Fragment slot="head"><link rel="preload" href="/fonts/reem-kufi.woff2" as="font" type="font/woff2" crossorigin></Fragment>
+  <main>
+    <Counter {dhikr} page>
+      <div class="intro">
+        <h1>{article.heading}</h1>
+        <p>Tap anywhere to count. Swipe back to undo.</p>
+        <p class="actions"><a class="button" href="/#apps">Get the app</a></p>
+      </div>
+    </Counter>
+    <section class="wrap article">
+      <h2>{article.intro}</h2>
+      <div>
+        <ul class="phases">
+          {dhikr.phases.map(phase => (
+            <li class="card"><span class="kufi" lang="ar" dir="rtl">{phase.arabic}</span><b>{phase.latin}</b><small>{phase.meaning}</small><span class="times">{phase.target} times</span></li>
+          ))}
+        </ul>
+        {article.narrations.map(({ text, source }) => <p class="narration">{text} <a href={source.url}>{source.name}</a></p>)}
+        <p>{article.count}</p>
+      </div>
+    </section>
+    <section class="wrap">
+      <h2>Another dhikr</h2>
+      <DhikrList except={dhikr.id} />
+    </section>
+  </main>
+  <Footer />
+</Base>

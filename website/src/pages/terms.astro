@@ -1,0 +1,29 @@
+---
+import Text from '../layouts/Text.astro';
+import { repo } from '../data/site.ts';
+---
+<Text title="Terms: Tasbih Counter" heading="Terms" path="/terms" description="The terms for using the Tasbih Counter website and apps. They are free, open source, and come without a warranty.">
+  <p class="lead">Tasbih Counter is free to use. It helps you keep count of your dhikr, and comes as it is.</p>
+  <p>Effective 25 December 2026. By using tasbihcounter.teamsazen.com or the Tasbih Counter apps, you agree to these terms.</p>
+
+  <h2>Using it</h2>
+  <p>You may use the website and the apps for free, for yourself or with others. Please do not try to disrupt the website or use it for anything unlawful.</p>
+
+  <h2>Your counts</h2>
+  <p>Counts are kept only on your device. If you clear your browser’s data, remove an app or lose your phone, they may be gone, and we cannot bring them back.</p>
+
+  <h2>Religious content</h2>
+  <p>We take care with the Arabic, the meanings and the narrations, and name the source of each narration. The meanings are short explanations, not full translations. This is not religious advice: for a ruling, ask a scholar you trust. If you find a mistake, please <a href={`${repo}/issues`}>tell us</a>.</p>
+
+  <h2>Downloads</h2>
+  <p>We publish the Android app on <a href={`${repo}/releases`}>our GitHub releases page</a>. Please get it only from there or from this website.</p>
+
+  <h2>Source code and name</h2>
+  <p>The source code is under the <a href={`${repo}/blob/main/LICENSE`}>MIT License</a>. The Tasbih Counter name, logo and app icons are not part of it; see the <a href={`${repo}/blob/main/BRANDING.md`}>branding policy</a>.</p>
+
+  <h2>No warranty</h2>
+  <p>The website and apps come “as is”, without a warranty of any kind. As far as the law allows, we are not liable for any loss from using them, or from not being able to. Rights you have by law stay as they are.</p>
+
+  <h2>Changes and questions</h2>
+  <p>If these terms change, the new version will be here with a new date. For questions, <a href={`${repo}/issues`}>open an issue on GitHub</a>.</p>
+</Text>
