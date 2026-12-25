@@ -36,6 +36,8 @@ android {
     }
 
     buildTypes {
+        // Installs beside the released app and leaves its counts alone.
+        debug { applicationIdSuffix = ".debug" }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
