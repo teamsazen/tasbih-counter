@@ -135,7 +135,7 @@ ios/
 
 ### Website
 
-Needs Node 22.18 or newer. It is made with Astro and plain TypeScript.
+Needs Node 22.23.4 or newer. It is made with Astro and plain TypeScript.
 
 ```sh
 cd website
