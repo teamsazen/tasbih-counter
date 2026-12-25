@@ -21,7 +21,7 @@ Switch between them in Settings.
 
 ## Android
 
-Kotlin and Jetpack Compose, Android 8.0 and up. Everything stays on the phone.
+Kotlin and Jetpack Compose, Android 8.0 and up. No account, no tracking, and no internet permission.
 
 ```
 cd android

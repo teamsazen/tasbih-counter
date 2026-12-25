@@ -8,6 +8,7 @@ import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -33,17 +34,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.khafi.BuildConfig
 import app.khafi.core.Signal
 import app.khafi.data.Settings
 import app.khafi.data.Strength
 import app.khafi.data.ThemeMode
+import app.khafi.feel.Touch
 import app.khafi.khafi
 import app.khafi.ui.motion.LocalHaptics
 import app.khafi.ui.motion.Springs
 import app.khafi.ui.motion.pressable
 import app.khafi.ui.parts.Card
 import app.khafi.ui.parts.DesignPicker
+import app.khafi.ui.parts.IconButton
+import app.khafi.ui.parts.Icons
 import app.khafi.ui.parts.MainButton
 import app.khafi.ui.parts.Segments
 import app.khafi.ui.parts.SignalShape
@@ -116,8 +121,23 @@ fun SettingsScreen(settings: Settings, dark: Boolean, change: ((Settings) -> Set
                 Reveal(settings.reminder) { TimeWheels(settings.reminderMinute) { minute -> change { it.copy(reminderMinute = minute) } } }
             }
 
+            val removed = app.store.all.collectAsStateWithLifecycle().value.filter { it.archived }
+            if (removed.isNotEmpty()) {
+                Card(Modifier.animateContentSize(Springs.smooth())) {
+                    Words("Removed dhikr", type.heading)
+                    removed.forEach { tasbih ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Words(tasbih.name, type.body, Modifier.weight(1f).padding(end = 12.dp), maxLines = 1)
+                            IconButton(Icons.Undo, "Bring back ${tasbih.name}", fill = colors.ground, touch = Touch.Confirm) {
+                                app.store.setArchived(tasbih.id, false)
+                            }
+                        }
+                    }
+                }
+            }
+
             Card {
-                Words("History stays on this phone.", type.body)
+                Words("No account, and Khafi never goes online. Only your phone's own backup may keep a copy.", type.body)
                 if (clearing) {
                     Words("Clear every day you have counted? This cannot be undone.", type.body, color = colors.mute)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
